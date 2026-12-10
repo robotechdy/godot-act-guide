@@ -13,7 +13,7 @@
 3. 点击 **Reattach**。它回到活动树，ID 不变、`enter=2 ready=1`：重新入树不默认再次调用 `_ready()`。
 4. 点击 **Destroy detached / last**。有移出的 Actor 时销毁它，否则销毁最后一个活动 Actor；下一帧它从显示中消失。
 5. 回到启动运行的编辑器，在 **Scene → Remote** 展开 `Chapter/Instances`，对照屏幕中的路径、ID 和 owner。切到 **Local** 查看当前编辑场景；切顶部场景 tab 不会切换运行中的章节。
-6. 点 **Stop**，再点 **Run Project**，从课程目录进入同一章节。独立运行时路径为 `/root/Chapter/Instances`；从目录进入时为 `/root/Main/Content/Chapter/Instances`。
+6. 对比两种启动方式：先通过 **Run Current Scene** 独立运行本章，确认路径为 `/root/Chapter/Instances`。然后点 **Stop**，再点 **Run Project**，从课程目录进入同一章节。此时路径变为 `/root/Main/Content/Chapter/Instances`，因为章节被加载到了主场景 `Main` 的 `Content` 节点下。
 
 画面里的 **Runtime current_scene** 来自运行进程的 `SceneTree.current_scene`：上述两种运行方式分别是 `Chapter` 和 `Main`。
 它不是顶部场景 tab 的当前选择；切编辑场景不会修改这个运行时字段。
