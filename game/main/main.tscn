@@ -1,26 +1,82 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://game/main/main.gd" id="1_main"]
-
 [ext_resource type="Script" path="res://game/main/project_entry.gd" id="2_entry"]
-[ext_resource type="PackedScene" path="res://game/tutorials/01_scene_tree/chapter.tscn" id="3_chapter"]
-[ext_resource type="PackedScene" path="res://game/tutorials/02_scripts_and_composition/chapter.tscn" id="4_chapter"]
+[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://game/tutorials/01_scene_tree/chapter.tscn" id="chapter_01"]
+[ext_resource type="PackedScene" path="res://game/tutorials/02_instances/chapter.tscn" id="chapter_02"]
+[ext_resource type="PackedScene" path="res://game/tutorials/03_detach/chapter.tscn" id="chapter_03"]
+[ext_resource type="PackedScene" path="res://game/tutorials/04_callbacks/chapter.tscn" id="chapter_04"]
+[ext_resource type="PackedScene" path="res://game/tutorials/05_queue_free/chapter.tscn" id="chapter_05"]
+[ext_resource type="PackedScene" path="res://game/tutorials/06_script_state/chapter.tscn" id="chapter_06"]
+[ext_resource type="PackedScene" path="res://game/tutorials/07_composition/chapter.tscn" id="chapter_07"]
+[ext_resource type="PackedScene" path="res://game/tutorials/08_signals/chapter.tscn" id="chapter_08"]
 
 [sub_resource type="Resource" id="Entry_01"]
 script = ExtResource("2_entry")
-title = "01 / Scene tree, instances and lifetime"
-summary = "PackedScene > instantiate > enter tree > detach > reattach > destroy. Observe object identity and callbacks."
-scene = ExtResource("3_chapter")
+title = "01    节点路径"
+summary = "换一种启动方式，看看 Actor 的路径多了哪两层。"
+scene = ExtResource("chapter_01")
 
 [sub_resource type="Resource" id="Entry_02"]
 script = ExtResource("2_entry")
-title = "02 / Scripts, instances and node composition"
-summary = "One script resource, two independent counters. Separate state from presentation with child nodes and signals."
-scene = ExtResource("4_chapter")
+title = "02    场景实例"
+summary = "从同一个场景创建 A 和 B，比较它们的实例 ID。"
+scene = ExtResource("chapter_02")
+
+[sub_resource type="Resource" id="Entry_03"]
+script = ExtResource("2_entry")
+title = "03    移出与放回"
+summary = "把 Actor 移出场景树再放回，检查 ID 是否变化。"
+scene = ExtResource("chapter_03")
+
+[sub_resource type="Resource" id="Entry_04"]
+script = ExtResource("2_entry")
+title = "04    入树回调"
+summary = "让同一个节点再次入树，比较两个回调的次数。"
+scene = ExtResource("chapter_04")
+
+[sub_resource type="Resource" id="Entry_05"]
+script = ExtResource("2_entry")
+title = "05    释放节点"
+summary = "调用 queue_free()，观察引用何时失效。"
+scene = ExtResource("chapter_05")
+
+[sub_resource type="Resource" id="Entry_06"]
+script = ExtResource("2_entry")
+title = "06    实例变量"
+summary = "分别点击两个按钮，看哪个计数会变。"
+scene = ExtResource("chapter_06")
+
+[sub_resource type="Resource" id="Entry_07"]
+script = ExtResource("2_entry")
+title = "07    子节点分工"
+summary = "让 State 保存计数，界面读取并显示它。"
+scene = ExtResource("chapter_07")
+
+[sub_resource type="Resource" id="Entry_08"]
+script = ExtResource("2_entry")
+title = "08    信号通知"
+summary = "让 State 在计数变化时通知界面。"
+scene = ExtResource("chapter_08")
+
+[sub_resource type="StyleBoxFlat" id="MenuPanel"]
+content_margin_left = 140.0
+content_margin_top = 64.0
+content_margin_right = 140.0
+content_margin_bottom = 32.0
+bg_color = Color(0.048, 0.091, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="ToolbarPanel"]
+content_margin_left = 24.0
+content_margin_top = 6.0
+content_margin_right = 24.0
+content_margin_bottom = 6.0
+bg_color = Color(0.09, 0.16, 0.23, 1)
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
-entries = Array[ExtResource("2_entry")]([SubResource("Entry_01"), SubResource("Entry_02")])
+entries = Array[ExtResource("2_entry")]([SubResource("Entry_01"), SubResource("Entry_02"), SubResource("Entry_03"), SubResource("Entry_04"), SubResource("Entry_05"), SubResource("Entry_06"), SubResource("Entry_07"), SubResource("Entry_08")])
 
 [node name="Content" type="Node" parent="."]
 
@@ -31,12 +87,10 @@ layer = 100
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = 24.0
-offset_right = -24.0
-offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("theme")
+theme_override_styles/panel = SubResource("MenuPanel")
 
 [node name="Scroll" type="ScrollContainer" parent="Navigation/Menu"]
 layout_mode = 2
@@ -45,12 +99,18 @@ horizontal_scroll_mode = 0
 [node name="Items" type="VBoxContainer" parent="Navigation/Menu/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 12
+theme_override_constants/separation = 13
 
 [node name="Title" type="Label" parent="Navigation/Menu/Scroll/Items"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Godot ACT Guide / Unity to Godot"
+theme_override_font_sizes/font_size = 34
+text = "Godot ACT Guide    /    从 Unity 到 Godot"
+
+[node name="CoursePlan" type="Label" parent="Navigation/Menu/Scroll/Items"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
+text = "先看节点在场景树里的变化，再用计数器练习脚本协作。每节都可以单独运行。"
+autowrap_mode = 3
 
 [node name="Toolbar" type="PanelContainer" parent="Navigation"]
 anchors_preset = 12
@@ -60,6 +120,8 @@ anchor_bottom = 1.0
 offset_top = -64.0
 grow_horizontal = 2
 grow_vertical = 0
+theme = ExtResource("theme")
+theme_override_styles/panel = SubResource("ToolbarPanel")
 
 [node name="Buttons" type="HBoxContainer" parent="Navigation/Toolbar"]
 layout_mode = 2
@@ -67,20 +129,13 @@ theme_override_constants/separation = 16
 
 [node name="Home" type="Button" parent="Navigation/Toolbar/Buttons"]
 layout_mode = 2
-text = "Back to list"
+text = "返回目录"
 
 [node name="Reset" type="Button" parent="Navigation/Toolbar/Buttons"]
 layout_mode = 2
-text = "Reset"
+text = "重置本节"
 
 [node name="Heading" type="Label" parent="Navigation/Toolbar/Buttons"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = ""
-
-[node name="CoursePlan" type="Label" parent="Navigation/Menu/Scroll/Items"]
-layout_mode = 2
-text = "Start with the engine model, then build toward 3D action games.
-Course plan: index.md | Chapters 01-02 are runnable; 03-24 are planned.
-To run a chapter alone, select its chapter.tscn tab in the editor and click Run Current Scene."
-autowrap_mode = 3

@@ -18,17 +18,22 @@ func _ready() -> void:
 		if entry == null or entry.scene == null or entry.title.is_empty():
 			push_error("Entry %d needs a title and a scene." % index)
 			continue
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 24)
+		items.add_child(row)
 		var button := Button.new()
+		button.custom_minimum_size = Vector2(236, 54)
 		button.text = entry.title
 		button.pressed.connect(_open.bind(index))
-		items.add_child(button)
+		row.add_child(button)
 		var description := Label.new()
+		description.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		description.text = entry.summary
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		items.add_child(description)
+		row.add_child(description)
 	if entries.is_empty():
 		var notice := Label.new()
-		notice.text = "Add experiments or chapters to Main.entries."
+		notice.text = "请在 Main.entries 中添加课程。"
 		items.add_child(notice)
 	_home()
 

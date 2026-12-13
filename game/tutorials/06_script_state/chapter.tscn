@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
+[ext_resource type="Script" path="res://game/tutorials/06_script_state/counter.gd" id="counter"]
+
+[node name="Chapter" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
+theme_override_font_sizes/font_size = 19
+text = "06    /    实例变量"
+horizontal_alignment = 1
+
+[node name="Question" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "两个按钮共用一个计数吗？"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
+theme_override_font_sizes/font_size = 20
+text = "A 和 B 挂着同一个脚本。先点两次 A，再点一次 B。"
+horizontal_alignment = 1
+
+[node name="Counters" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="A" type="Button" parent="Rows/Counters"]
+custom_minimum_size = Vector2(160, 64)
+layout_mode = 2
+text = "A"
+script = ExtResource("counter")
+
+[node name="B" type="Button" parent="Rows/Counters"]
+custom_minimum_size = Vector2(160, 64)
+layout_mode = 2
+text = "B"
+script = ExtResource("counter")

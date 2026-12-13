@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
+[ext_resource type="Script" path="res://game/tutorials/05_queue_free/chapter.gd" id="chapter"]
+
+[node name="Chapter" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+script = ExtResource("chapter")
+
+[node name="Actor" type="Node3D" parent="."]
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
+theme_override_font_sizes/font_size = 19
+text = "05    /    释放节点"
+horizontal_alignment = 1
+
+[node name="Question" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "queue_free() 会立刻释放节点吗？"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
+theme_override_font_sizes/font_size = 20
+text = "点击释放，比较两次检查的结果。true 表示引用有效。"
+horizontal_alignment = 1
+
+[node name="Result" type="Label" parent="Rows"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
+theme_override_font_sizes/font_size = 28
+text = "等待释放"
+horizontal_alignment = 1
+
+[node name="Release" type="Button" parent="Rows"]
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "释放 Actor"
+
+[connection signal="pressed" from="Rows/Release" to="." method="_release"]
