@@ -5,7 +5,7 @@
 
 ## 开始
 
-使用 Godot 标准版 **4.7.2 stable**，精确版本见 [.godot-version](.godot-version)。本机通过 godotenv 安装并设为默认版本。
+使用 [Godot 4.8 stable 标准版](https://godotengine.org/download/archive/4.8-stable/)，精确版本见 [.godot-version](.godot-version)。`just check` 会检查实际执行的引擎版本。切换 GodotEnv 的默认版本后，先保存并关闭旧编辑器，再运行以下命令。
 
 ```bash
 just check
@@ -36,7 +36,7 @@ just editor
 
 ```text
 [main] [chapter] [actor] [+]       已打开的场景
-[2D] [3D]        [Script] [Game] [Asset Store]
+[2D] [3D] [Script] [Game] [Asset Store]
 ```
 
 | 控件 | 作用 |
@@ -48,8 +48,8 @@ just editor
 | Asset Store | 跨场景共享的资源商店 |
 
 例如顶部选中 `chapter.tscn`，Script 仍可能显示 `actor.gd`；应分别确认场景名和脚本文档名。
-插件在本次会话内记住各场景选中的中央视图，工具内容仍共享。Game 使用浮动窗口时，中央区域会回到之前的视图。
-在 **Project → Project Settings → Plugins → Scene Layout** 可启停插件；停用后恢复原生排列，教程中的命令与面板名称仍适用。
+Godot 4.8 使用可停靠的原生标签栏。Scene Layout 0.4.0 将它移到场景标签下方，保留原生间距和排列顺序。插件在本次会话内记住各场景选中的中央视图，工具内容仍共享。Game 使用浮动窗口时，中央区域会回到之前的视图。
+在 **Project → Project Settings → Plugins → Scene Layout** 可启停插件。停用后恢复原生排列，教程中的命令与面板名称仍适用。当前入口由 [plugin.cfg](addons/scene_layout/plugin.cfg) 指向 [scene_layout.gd](addons/scene_layout/scene_layout.gd)。旧版 `plugin.gd` 没有启用。
 
 ### 本机的文档与场景切换键
 
@@ -72,11 +72,15 @@ Script 文档切换在 Script 编辑器可见时生效，文档列表也可能�
 初期用 Compatibility 渲染器，专注对象与场景机制；后续渲染章节再比较渲染方案。
 本项目未套用正式 3D ACT 工程模板。Python、发布构建与测试框架尚无需求；MCP 可在需要现场演示时单独配置。
 
-## 初始化验证
+## 4.8 升级验证
+
+2026-12-13 在 macOS / Apple M4 上使用 `4.8.stable.official.6b1d9928d` 的独立工程副本完成导入、课程目录启动和两章独立加载。临时脚本检查了实例移出、重新加入、销毁和重置时的清理，以及两个计数器各自的状态、信号和返回目录。课程工程没有加入测试框架。
+
+## 初始版本验证
 
 2026-11-07 使用 Godot 4.7 stable 完成导入、headless 行为检查，以及 Apple M4 / Compatibility 的图形运行与画面检查。
 验证了节点身份与生命周期、移出节点的清理、两个计数器的状态隔离、信号更新、章节重置与独立加载。
 检查通过临时脚本触发按钮完成；未将验证脚本或测试框架加入课程工程。
 
 该引擎在首次 `--editor --quit` 快速退出时发生过崩溃；改为等待导入和编辑器初始化完成后退出，通过检查。
-需要命令行导入时可用 `godot --headless --path . --editor --quit-after 90`，并检查日志；正常 `just editor` 不使用快速退出参数。
+现在需要命令行导入时可用 `godot --headless --path . --import`，并检查日志。正常 `just editor` 不使用快速退出参数。
