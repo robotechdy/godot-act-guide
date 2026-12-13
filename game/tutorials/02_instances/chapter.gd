@@ -1,11 +1,12 @@
 extends PanelContainer
 
-const ACTOR = preload("res://game/tutorials/02_instances/actor.tscn")
+const ACTOR_SCENE := preload("res://game/tutorials/02_instances/actor.tscn")
 
 
 func _ready() -> void:
 	for actor_name in ["A", "B"]:
-		var actor := ACTOR.instantiate()
+		var actor := ACTOR_SCENE.instantiate()
 		actor.name = actor_name
 		add_child(actor)
-		$Rows/Result.text += "%s     ID  %d\n" % [actor.name, actor.get_instance_id()]
+
+		$Rows/Result.text += str(actor.name, "     ID  ", actor.get_instance_id(), "\n")

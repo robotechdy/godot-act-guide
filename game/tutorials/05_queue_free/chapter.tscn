@@ -50,5 +50,3 @@ custom_minimum_size = Vector2(160, 52)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "释放 Actor"
-
-[connection signal="pressed" from="Rows/Release" to="." method="_release"]

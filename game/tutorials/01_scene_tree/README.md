@@ -20,7 +20,9 @@ F5   /root/Main/Content/Chapter/Actor
 
 ## 原理与代码
 
-[chapter.gd](chapter.gd) 的 `_ready()` 用 `$Actor` 找到子节点 Actor，再用 `get_path()` 读取它的完整路径。F5 先启动 Main，目录把本节放到 Content 下。F6 直接启动本节。
+[chapter.gd](chapter.gd) 挂在 Chapter 上。场景就绪时，Godot 调用 `_ready()`。`$Actor.get_path()` 读取子节点 Actor 的完整路径。`str(actor_path)` 把路径转成文字，交给 `$Rows/Result` 标签显示。
+
+F6 直接启动本节。F5 先启动 Main，再把本节放到 Content 下。
 
 ## 小练习
 

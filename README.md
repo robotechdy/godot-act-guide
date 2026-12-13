@@ -26,3 +26,9 @@ just editor
 从目录进入时，**重置本节** 会重新创建当前场景，**返回目录** 可以换课。F6 独立运行时，停止再运行就能重置。两种方式都会保留已保存的文件修改。
 
 只想浏览课程时，运行 `just run`。要在 **Scene → Remote** 中看运行节点，请从编辑器启动。
+
+## 怎样读示例代码
+
+从每节「原理与代码」里的脚本链接开始。先看 `_ready()` 做了哪些准备。遇到 `pressed.connect(...)`，就去读括号里的函数，看看点击后哪个值变了、哪一行更新了画面。
+
+例如[第 7 节](game/tutorials/07_composition/chapter.gd)的 `_on_add_pressed()` 只有两行。第一行让 State 加一，第二行读回结果。再看[第 8 节](game/tutorials/08_signals/chapter.gd)，找出谁把新值交给界面。

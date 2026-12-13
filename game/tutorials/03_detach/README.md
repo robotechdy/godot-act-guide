@@ -14,7 +14,9 @@
 
 ## 原理与代码
 
-[chapter.gd](chapter.gd) 的 `_toggle()` 用 `remove_child(actor)` 断开父子关系。脚本保留了 `actor` 引用，所以可以用 `add_child(actor)` 放回原节点。若在树外结束本节，`_exit_tree()` 会清理它。
+在 [chapter.gd](chapter.gd) 里，`pressed.connect(_on_toggle_pressed)` 表示点击按钮时调用 `_on_toggle_pressed()`。
+
+`remove_child(actor)` 把 Actor 移出树后，`$Actor` 就找不到它了。脚本在节点就绪时用 `@onready` 保存了 `actor` 引用。下次点击时，`add_child(actor)` 就能放回同一个节点。
 
 ## 小练习
 

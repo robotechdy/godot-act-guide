@@ -14,7 +14,7 @@
 
 ## 原理与代码
 
-[chapter.gd](chapter.gd) 的 `_release()` 调用 `queue_free()`，Godot 在帧末释放节点。`is_instance_valid(actor)` 检查对象是否还有效。示例隔半秒再检查一次，方便看清结果。
+[chapter.gd](chapter.gd) 的 `_on_release_pressed()` 调用 `actor.queue_free()`，Godot 在帧末释放节点。两次 `is_instance_valid(actor)` 都检查同一个引用。中间的 `await` 让第二次检查晚半秒执行，方便看清两行结果。
 
 ## 小练习
 

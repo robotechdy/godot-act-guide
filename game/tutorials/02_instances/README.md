@@ -14,7 +14,9 @@ A 和 B 各有一个 Marker，两个实例的 ID 不同。每次运行时，具�
 
 ## 原理与代码
 
-[chapter.gd](chapter.gd) 用 `preload()` 加载 [actor.tscn](actor.tscn)，得到一份 `PackedScene` 场景资源。`_ready()` 每调用一次 `instantiate()` 就新建一棵子树，再用 `add_child()` 把它放到 Chapter 下。
+[chapter.gd](chapter.gd) 用 `preload()` 加载 [actor.tscn](actor.tscn)，得到一份名为 `ACTOR_SCENE` 的场景资源（`PackedScene`）。
+
+`_ready()` 的循环执行两次。每次调用 `instantiate()` 都会新建一棵子树。脚本给新节点取名，再用 `add_child(actor)` 把它放到 Chapter 下。
 
 ```mermaid
 flowchart TD

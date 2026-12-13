@@ -1,16 +1,18 @@
 extends Button
 
+# 每个按钮各有一份计数。
 var value := 0
 
 
 func _ready() -> void:
-	_refresh()
+	pressed.connect(_on_pressed)
+	_show_count()
 
 
-func _pressed() -> void:
+func _on_pressed() -> void:
 	value += 1
-	_refresh()
+	_show_count()
 
 
-func _refresh() -> void:
-	text = "%s    ·    %d" % [name, value]
+func _show_count() -> void:
+	text = str(name, "    ·    ", value)

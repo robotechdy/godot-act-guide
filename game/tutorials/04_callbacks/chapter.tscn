@@ -51,5 +51,3 @@ custom_minimum_size = Vector2(160, 52)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "再次入树"
-
-[connection signal="pressed" from="Rows/Again" to="." method="_reenter"]

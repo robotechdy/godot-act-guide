@@ -1,28 +1,33 @@
 extends PanelContainer
 
+# 移出后，$Actor 路径会失效。先保存节点引用，稍后才能把它放回去。
 @onready var actor: Node = $Actor
 
 
 func _ready() -> void:
-	_refresh()
+	$Rows/Toggle.pressed.connect(_on_toggle_pressed)
+	_show_actor_status()
 
 
-func _toggle() -> void:
+func _on_toggle_pressed() -> void:
 	if actor.is_inside_tree():
 		remove_child(actor)
 	else:
 		add_child(actor)
-	_refresh()
+	_show_actor_status()
 
 
-func _refresh() -> void:
-	var inside := actor.is_inside_tree()
-	$Rows/Toggle.text = "移出" if inside else "放回"
-	var location := "树内" if inside else "树外"
-	$Rows/Result.text = "%s     ID  %d" % [location, actor.get_instance_id()]
+func _show_actor_status() -> void:
+	var id_text := str("     ID  ", actor.get_instance_id())
+	if actor.is_inside_tree():
+		$Rows/Toggle.text = "移出"
+		$Rows/Result.text = "树内" + id_text
+	else:
+		$Rows/Toggle.text = "放回"
+		$Rows/Result.text = "树外" + id_text
 
 
 func _exit_tree() -> void:
-	# 移出的节点不会随本节一起释放。
+	# 退出本节时，只有已经移出的节点需要单独释放。
 	if actor.get_parent() == null:
 		actor.free()

@@ -14,7 +14,10 @@
 
 ## 原理与代码
 
-[chapter.gd](chapter.gd) 的 `_increment()` 先调用 `$State.increment()`，再读取 `$State.value` 更新文字。只有 [counter_state.gd](counter_state.gd) 的 `increment()` 负责修改计数。
+点 **加一** 后，[chapter.gd](chapter.gd) 的 `_on_add_pressed()` 按顺序做两件事。
+
+1. 调用 `$State.increment()`。子节点的 [counter_state.gd](counter_state.gd) 给 `value` 加一。
+2. 读取 `$State.value`，把新数字显示在 Result 标签里。
 
 ```text
 Chapter         处理按钮点击

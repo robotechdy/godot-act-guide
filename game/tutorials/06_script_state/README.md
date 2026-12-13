@@ -14,7 +14,7 @@
 
 ## 原理与代码
 
-两个按钮都挂了 [counter.gd](counter.gd)。每个按钮各有一份 `value`。点击时，只有被点的按钮执行 `_pressed()`，给自己的 `value` 加一。
+两个按钮都挂了 [counter.gd](counter.gd)。`_ready()` 把每个按钮的点击操作连到它自己的 `_on_pressed()`。点 A 时，只有 A 的 `value` 加一。`_show_count()` 再把按钮名和当前计数写到按钮上。
 
 ## 小练习
 

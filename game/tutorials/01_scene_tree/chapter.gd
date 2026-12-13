@@ -2,4 +2,5 @@ extends PanelContainer
 
 
 func _ready() -> void:
-	$Rows/Result.text = str($Actor.get_path())
+	var actor_path := $Actor.get_path()
+	$Rows/Result.text = str(actor_path)
