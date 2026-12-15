@@ -8,7 +8,7 @@
 
 | 小节 | 运行时观察什么 |
 | --- | --- |
-| [01 节点路径](game/tutorials/01_scene_tree/README.md) | F5 和 F6 启动时，Actor 的路径差在哪儿？ |
+| [01 节点路径](game/tutorials/01_scene_tree/README.md) | 直接运行本节和从目录进入时，Actor 的路径差在哪儿？ |
 | [02 场景实例](game/tutorials/02_instances/README.md) | 同一个场景创建的两个节点，ID 一样吗？ |
 | [03 移出与放回](game/tutorials/03_detach/README.md) | 把节点移出树再放回，ID 会变吗？ |
 | [04 入树回调](game/tutorials/04_callbacks/README.md) | 同一个节点再次入树，哪些函数会再执行？ |

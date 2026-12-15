@@ -37,7 +37,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
-text = "点一次加一。对照上一节，找出谁把新值传给了界面。"
+text = "点一次「加一」，看看 State 怎样把新值传给界面。"
 horizontal_alignment = 1
 
 [node name="Result" type="Label" parent="Rows"]
