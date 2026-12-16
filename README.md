@@ -1,10 +1,15 @@
 # Godot ACT Guide
 
-给有 Unity 经验、准备学习 Godot 3D 动作游戏开发的人。会读变量和函数就能开始。
+给熟悉 Python 和 Unity 3D、准备在 Godot 中做 3D 动作游戏的开发者。每节用一个能运行的场景验证一条引擎规则。
 
-第一次用 Godot，可以先做 [00.1 认识编辑器](game/foundations/01_editor_overview/README.md) 和 [00.4 给 C# 开发者的 GDScript 入门](game/foundations/04_gdscript_basics/README.md)。[Part 0 的 9 节基础实验](index.md)都有独立的场景、脚本和图文说明，按需选学。
+**初次打开 Godot**，建议从这四步开始。
 
-熟悉编辑器后，从 [01 节点路径](game/tutorials/01_scene_tree/README.md) 学到 [05 释放节点](game/tutorials/05_queue_free/README.md)，看一个节点从创建到释放会经历什么。再从 [06 实例变量](game/tutorials/06_script_state/README.md) 学到 [08 信号通知](game/tutorials/08_signals/README.md)，用计数器练习拆分脚本职责。
+1. [00.1 认识编辑器](game/foundations/01_editor_overview/README.md)　对照 Local 和 Remote，确定改的是哪份场景。
+2. [00.2 相对节点路径](game/foundations/02_object_model/README.md)　把 `$Rows/Result.text` 拆成查找起点、节点路径和属性。
+3. [00.3 实例化与入树](game/foundations/03_scene_and_node/README.md)　看清创建实例与加入运行树的边界。
+4. [00.4 就绪顺序](game/foundations/04_gdscript_basics/README.md)　根据日志判断何时能读取子节点初始化后的值。
+
+**已经在做项目**，可以直接查[导出属性](game/foundations/07_editor_integration/README.md)、[复用节点时的回调](game/tutorials/04_callbacks/README.md)或[信号调试](game/foundations/09_debugging_basics/README.md)。
 
 [课程目录 · 9 节基础实验和 8 节节点与脚本实验](index.md) · [编辑器操作](docs/editor.md) · [Unity 概念对照](docs/unity.md) · [后续计划](docs/roadmap.md)
 
@@ -45,7 +50,7 @@ just editor
 
 每节 README 的「关键代码」都摘录了实际脚本。读的时候，先找触发操作的函数，再看谁修改了数据、谁更新了画面。
 
-例如[第 7 节](game/tutorials/07_composition/README.md)的 [chapter.gd](game/tutorials/07_composition/chapter.gd) 在点击「加一」时执行：
+例如[第 7 节](game/tutorials/07_composition/README.md)的 [chapter.gd](game/tutorials/07_composition/chapter.gd) 挂在 Chapter 上。点击「加一」后，它会调用下面的函数。
 
 ```gdscript
 func _on_add_pressed() -> void:

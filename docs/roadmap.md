@@ -13,7 +13,7 @@
 
 | 主题 | 第一个练习 |
 | --- | --- |
-| 配置移动速度 | 结合 [GDScript 入门](../game/foundations/04_gdscript_basics/README.md)和[导出属性](../game/foundations/07_editor_integration/README.md)，给速度变量加 `@export`，比较两个实例的初始速度。 |
+| 配置移动速度 | 结合 [就绪顺序](../game/foundations/04_gdscript_basics/README.md)和[导出属性](../game/foundations/07_editor_integration/README.md)，给速度变量加 `@export`，比较两个实例的初始速度。 |
 | 逐帧更新 | 让方块按每秒速度移动，比较不同帧率下一秒走过的距离。 |
 | 节点通信 | 替换接收信号的节点，检查谁还能收到通知。 |
 | 输入与等待 | 让按钮消耗一次输入，观察同一次点击会不会传给角色。 |
@@ -56,8 +56,10 @@
 
 ## 怎样新增一节
 
+默认读者熟悉 Python 和 Unity 3D。先写出一条能用运行结果验证的 Godot 规则，再查它是否已经被其他实验覆盖。纯语法差异放进短例子。需要观察挂点、生命周期、资源或调试器状态时，再创建实验。
+
 1. 基础课放在 `game/foundations/`，后续实验放在 `game/tutorials/`。在对应目录下新建带编号的目录，放入 `chapter.tscn`、本节脚本和 README。确实共用的资源放在 `game/shared/`。
 2. 给 [Main](../game/main/main.tscn) 的 `foundations`（基础课）或 `entries`（节点与脚本）增加一个 ProjectEntry，填写标题、目标和场景，按学习顺序排列。画面底部留出 64 像素给导航。
-3. 每节 README 都要能单独使用。后续实验在目标后链接相关的 Part 0 章节，供按需查阅。正文写明 Godot 版本、如何打开工程、本节场景的完整 `res://` 路径、启动和重置步骤。用编辑器按钮名说明操作，配上实际运行截图，指出要观察的节点或数值。
+3. 每节 README 都要能单独使用。后续实验在目标后链接相关的 Part 0 章节，供按需查阅。正文写明 Godot 版本、如何打开工程、本节场景的完整 `res://` 路径、启动和重置步骤。用编辑器按钮名说明操作，配上实际运行截图和解释关系的图解，指出要观察的节点或数值。
 4. 在「关键代码」中摘录实际的 GDScript，链接对应脚本。按执行顺序说明谁触发了代码、哪个节点或变量发生变化、读者能在哪里看到结果。最后给出小练习和自检方法。
 5. 点 **Run Current Scene** 独立运行本节，照着说明做一遍练习。点 **Stop**，再点 **Run Project**，从目录进入本节，验证重置和返回。通过后更新[课程目录](../index.md)。

@@ -1,18 +1,17 @@
-# 00.7　导出属性与 Inspector
+# 00.7　Inspector 的值什么时候覆盖脚本默认值？
 
-## 目标
-
-找出耐力从 5 开始的原因。区分脚本里的默认值、Inspector 中保存的值和游戏正在使用的值。
+Unity 的序列化字段在这里最接近 Godot 的导出属性。看 [chapter.gd](chapter.gd) 里的 `initial_stamina`，默认是 3。先预测本节启动后会显示几，再找出是谁写入了这个值。
 
 ## 启动本节实验
 
-1. 用 Godot 4.8 stable 标准版打开 **Godot ACT Guide**。第一次使用时，在项目管理器点 **Import**，选择仓库根目录的 [project.godot](../../../project.godot)，导入并等文件扫描结束。
-2. 在左下角 **FileSystem** 双击 [chapter.tscn](chapter.tscn)，完整路径是 `res://game/foundations/07_editor_integration/chapter.tscn`。
-3. 确认顶部选中了本节场景，点右上角 **Run Current Scene**（图中第 4 个按钮）。初始耐力和当前耐力都应为 5。
+工程还没打开时，在 Godot 4.8 项目管理器点 **Import**，选择 [project.godot](../../../project.godot) 并打开。
 
-![Godot 工具栏，第 1 个按钮运行项目，第 3 个停止，第 4 个运行当前场景](../../../docs/screenshots/run-toolbar.png)
+1. 在 **FileSystem** 双击 [chapter.tscn](chapter.tscn)，完整路径是 `res://game/foundations/07_editor_integration/chapter.tscn`。
+2. 确认顶部选中了本节场景，点 **Run Current Scene**（下图第 4 个按钮）。初始耐力和当前耐力都应为 5。
 
-**重新开始**　点 **Stop**，再点 **Run Current Scene**。也可以先停止，点 **Run Project → Part 0 · 基础知识 → 00.7 导出属性**，再用底部的 **重置本节** 或 **返回目录**。重置只重新创建场景，已保存的文件改动会保留。
+![从左数第 1 个按钮运行项目，第 3 个停止，第 4 个运行当前场景](../../../docs/screenshots/run-toolbar.png)
+
+点 **Stop** 再运行即可重试。也可以先停止，点 **Run Project → Part 0 · 基础知识 → 00.7 导出属性**，用底部的 **重置本节** 重来。
 
 ## 操作与预期现象
 
@@ -26,7 +25,7 @@
 
 ## 关键代码
 
-打开 [chapter.gd](chapter.gd)，看 `initial_stamina` 的声明。为什么脚本里明明写着 3，第一次运行却显示 5？
+脚本挂在 Chapter 上。先按实际加载顺序对照这三处。
 
 ```gdscript
 @export_range(1, 20) var initial_stamina: int = 3
@@ -42,12 +41,16 @@ func _ready() -> void:
 
 1. **脚本默认值**　`@export` 让属性可以在 Inspector 配置并随场景保存。`@export_range(1, 20)` 还为编辑器指定了数值范围。这里默认是 3。
 2. **场景保存值**　用文本编辑器打开 [chapter.tscn](chapter.tscn)，搜索 `initial_stamina = 5`。Godot 保存属性并在实例化时还原它，这个过程涉及序列化和反序列化。熟悉 Unity 的话，可以把它理解成场景里保存的序列化字段。
-3. **运行时状态**　到 `_ready()` 时，场景已经把 5 写进 `initial_stamina`。脚本把这个整数复制到 `stamina`。点击时只改后者：
+3. **运行时状态**　到 `_ready()` 时，场景已经把 5 写进 `initial_stamina`。脚本把这个整数复制到 `stamina`。`$Rows/Action` 找到训练按钮，`pressed.connect(_train)` 指定点击后只改后者。
 
 ```gdscript
 func _train() -> void:
 	stamina -= 1
 	_show_stamina()
+```
+
+```text
+脚本默认 3 → 场景实例化时覆盖为 5 → _ready() 复制到 stamina → 训练后 stamina 为 4
 ```
 
 `_show_stamina()` 更新画面，并根据 `stamina == 0` 禁用按钮。运行时的减少不会自动写回场景。
@@ -56,9 +59,9 @@ func _train() -> void:
 
 停止后，在编辑中的 Chapter 上把 **Initial Stamina** 改成 7，保存场景并重新运行。第一次点击后应该看到 7 和 6。停止后把值改回 **5** 并保存。注意属性旁边的还原箭头会回到脚本默认值 3。
 
-## 在真实课程目录里找一个例子
+## 选读 · 在真实课程目录里找同一种覆盖
 
-在 FileSystem 双击 [main.tscn](../../main/main.tscn)，选中 Main。**Foundations** 是基础课，**Entries** 是原有 8 节实验。展开 Entries 数组，再点索引 0 对应的资源，能找到「01 节点路径」。
+在 FileSystem 双击 [main.tscn](../../main/main.tscn)，选中 Main。**Foundations** 是基础课，**Entries** 是节点与脚本组的 8 节实验。展开 Entries 数组，再点索引 0 对应的资源，能找到「01 节点路径」。
 
 | Main 上的两个导出数组 | Entries 的第一项 |
 | --- | --- |

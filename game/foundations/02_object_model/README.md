@@ -1,72 +1,61 @@
-# 00.2　清空变量，节点还在吗？
+# 00.2　`$Rows/Result` 从哪里开始找？
 
-**先猜一猜**　脚本给标签写上「我还在」，然后清空指向它的变量。游戏里还能看见这三个字吗？
+**同一条路径 `"Result"`，从 Chapter 查和从 Rows 查，结果一样吗？**
 
-## 前置知识
+[00.1](../01_editor_overview/README.md) 把脚本挂在标签自己身上。这次 [chapter.gd](chapter.gd) 挂在 **Chapter** 上，目标是下面的 Result。打开本节场景时，可以在 **Scene** 里对照这棵树。
 
-`Label` 是显示文字的节点。本节的标签叫 **Result**。在 [00.1](../01_editor_overview/README.md) 里，我们直接改了标签的 `text`。这次先让一个变量指向标签，再通过变量改文字。
+```text
+Chapter                 ← 脚本在这里
+└── Rows
+	├── Title
+	├── Question
+	├── Result          ← 要更新的 Label
+	└── Hint
+```
 
-想先看小例子，可以读 [GDScript 拆解](GDSCRIPT.md)。每个例子都能单独读，不用打开 Godot。
+## 先分开读路径和属性
+
+- `$Rows` 是 `get_node("Rows")` 的简写。从当前节点 Chapter 出发，按节点名找直接子节点 Rows。
+- `$Rows/Result` 等价于 `get_node("Rows/Result")`。斜线分隔路径中的两段节点名。
+- `$Rows/Result.text` 在点号前结束查找。`text` 是找到的 Label 的属性。
+
+`has_node(path)` 只判断路径能否解析，适合试探可能不存在的路径。它从调用这个方法的节点出发。单写 `"Result"` 不会递归搜索所有后代。
 
 ## 启动本节实验
 
-如果还没打开工程，在 Godot 4.8 的项目管理器点 **Import**，选择 [project.godot](../../../project.godot) 并打开。
+工程还没打开时，在 Godot 4.8 项目管理器点 **Import**，选择 [project.godot](../../../project.godot) 并打开。
 
-1. 在 **FileSystem** 双击 [chapter.tscn](chapter.tscn)，路径是 `res://game/foundations/02_object_model/chapter.tscn`。
-2. 在 **Scene** 展开 **Chapter → Rows**，选中 **Result**。右侧 **Inspector → Text** 显示「等待启动」。
-3. 点右上角 **Run Current Scene**（图中第 4 个按钮）。
+1. 在 **FileSystem** 双击 [chapter.tscn](chapter.tscn)，完整路径是 `res://game/foundations/02_object_model/chapter.tscn`。
+2. 确认顶部选中了本节场景，点 **Run Current Scene**（下图第 4 个按钮）。比较画面上两行的起点和结果。
 
 ![从左数第 1 个按钮运行项目，第 3 个停止，第 4 个运行当前场景](../../../docs/screenshots/run-toolbar.png)
 
-游戏里仍能看到「我还在」。回到编辑器，点 **Scene → Remote**，展开 **root → Chapter → Rows**。选中 **Result**，它的 **Text** 也是「我还在」。
+点 **Stop** 再运行即可重试。也可以先停止，点 **Run Project → Part 0 · 基础知识 → 00.2 相对节点路径**，用底部的 **重置本节** 重来。
 
-![清空变量后，Result 仍显示「我还在」](../../../docs/screenshots/lab-02.png)
-
-点 **Stop** 再运行就能重来。如果想从目录进入，先停止游戏，再点 **Run Project → Part 0 · 基础知识 → 00.2 对象模型**。这时 Remote 里的 Chapter 在 **root → Main → Content** 下，游戏底部有 **重置本节** 按钮。
+![同一条 Result 路径从 Chapter 查为 false，从 Rows 查为 true](../../../docs/screenshots/lab-02.png)
 
 ## 关键代码
 
-点 **Stop**，在 **Scene** 中点 **Result** 旁的脚本图标，打开 [chapter.gd](chapter.gd)。这就是完整脚本。
+Chapter 是一个面板节点，所以脚本用 `extends PanelContainer`。Godot 在它就绪时调用 `_ready()`。
 
 ```gdscript
-extends Label
+extends PanelContainer
 
 
 func _ready():
-	var label = self
-	label.text = "我还在"
-	label = null
+	var from_chapter = has_node("Result")
+	var from_rows = $Rows.has_node("Result")
+	$Rows/Result.text = str("Chapter → Result    ", from_chapter, "\nRows → Result    ", from_rows)
 ```
 
-`extends Label` 表示脚本扩展了一个标签。Result 准备好时，Godot 自动调用 `_ready()`，从上到下执行缩进的三行。
+`_ready()` 里的第一行省略了 `self.`，等价于 `self.has_node("Result")`。Chapter 下面只有 Rows 这一个直接子节点，所以是 `false`。第二行的接收者是 `$Rows`，它下面确实有 Result，所以是 `true`。最后用 `str(...)` 拼出两行文字，写到同一个 Result。
 
-1. `var label = self` 新建变量 `label`。`self` 就是挂着脚本的 Result。现在变量指向这个节点，这种联系叫**引用**。
-2. `label.text = "我还在"` 通过变量找到 Result，修改它的文字。
-3. `label = null` 让变量不再指向任何对象。Result 仍然挂在 Rows 下，文字也保留着。
-
-```text
-                      变量                 场景中的节点
-写完文字后            label ────────────→ Result「我还在」
-执行 label = null 后  label 为空          Result「我还在」
-```
-
-**看等号左边。** 写 `label` 改的是变量，写 `label.text` 改的是节点上的文字。
+**排查 Node not found 时，先定位调用者，再从它开始逐段核对名字和大小写。** 当前在 Scene 面板选中了谁，不会改变查找起点。
 
 ## 小练习与自检
 
-只把最后一行换成 `label.text = ""`。两个引号中间没有字符，表示空字符串。先猜一猜，画面上的文字和 Remote 里的 Result，哪个会消失？
+点 **Stop**，把 `from_chapter` 那一行的 `has_node("Result")` 改成 `has_node("Rows/Result")`，保留第二行。保存并点 **Run Current Scene**，两行都应显示 `true`。两次走的路径不同，终点相同。恢复原路径并保存。
 
-保存后点 **Run Current Scene**。再到 **Scene → Remote** 里找 Result，检查它的 **Text**。
+[再看三个独立例子 · 简写、换起点、可选节点](GDSCRIPT.md)
 
-| 最后一行 | 游戏画面 | Remote 里的 Result |
-| --- | --- | --- |
-| `label = null` | 显示「我还在」 | 还在，Text 是「我还在」 |
-| `label.text = ""` | 金色文字消失 | 还在，Text 为空 |
-
-![练习结果，清空文字后金色的「我还在」消失](../../../docs/screenshots/lab-02-empty.png)
-
-点 **Stop**，把最后一行改回 `label = null` 并保存。
-
-本节验证的是节点。想知道清空变量后，资源会怎样，可以选读[资源的寿命](RESOURCES.md)。
-
-[上一节 · 00.1 认识编辑器](../01_editor_overview/README.md) · [课程目录](../../../index.md) · [下一节 · 00.3 场景与节点](../03_scene_and_node/README.md)
+[上一节 · 00.1 认识编辑器](../01_editor_overview/README.md) · [课程目录](../../../index.md) · [下一节 · 00.3 实例化与入树](../03_scene_and_node/README.md)

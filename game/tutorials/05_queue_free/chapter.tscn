@@ -35,7 +35,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
-text = "点击释放，比较两次检查的结果。true 表示引用有效。"
+text = "点击释放，先看是否排队，再看引用何时失效。"
 horizontal_alignment = 1
 
 [node name="Result" type="Label" parent="Rows" unique_id=269846497]

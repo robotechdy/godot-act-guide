@@ -29,26 +29,26 @@ scene = ExtResource("foundation_1")
 
 [sub_resource type="Resource" id="Base_2"]
 script = ExtResource("2_entry")
-title = "00.2    对象模型"
-summary = "把变量设为 null，看看它指向的标签还在不在。"
+title = "00.2    相对节点路径"
+summary = "用同一条相对路径，从两个节点查找 Result。"
 scene = ExtResource("foundation_2")
 
 [sub_resource type="Resource" id="Base_3"]
 script = ExtResource("2_entry")
-title = "00.3    场景与节点"
-summary = "从一份场景创建两棵子树，数一数 Marker。"
+title = "00.3    实例化与入树"
+summary = "分别在 instantiate() 和 add_child() 后检查节点。"
 scene = ExtResource("foundation_3")
 
 [sub_resource type="Resource" id="Base_4"]
 script = ExtResource("2_entry")
-title = "00.4    GDScript 入门"
-summary = "改变筛选条件，算出哪些分数会被加进总分。"
+title = "00.4    就绪顺序"
+summary = "对照父子节点的输出，判断 @onready 的执行时机。"
 scene = ExtResource("foundation_4")
 
 [sub_resource type="Resource" id="Base_5"]
 script = ExtResource("2_entry")
-title = "00.5    脚本与实例"
-summary = "两个按钮用同一个类，试着只清零其中一个。"
+title = "00.5    脚本类型"
+summary = "比较 get_class() 和 is 对同一个按钮的判断。"
 scene = ExtResource("foundation_5")
 
 [sub_resource type="Resource" id="Base_6"]
@@ -107,8 +107,8 @@ scene = ExtResource("chapter_05")
 
 [sub_resource type="Resource" id="Entry_06"]
 script = ExtResource("2_entry")
-title = "06    实例变量"
-summary = "分别点击两个按钮，看哪个计数会变。"
+title = "06    绑定回调参数"
+summary = "用 bind() 给无参数的 pressed 信号补上来源。"
 scene = ExtResource("chapter_06")
 
 [sub_resource type="Resource" id="Entry_07"]

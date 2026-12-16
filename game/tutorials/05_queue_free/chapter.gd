@@ -11,7 +11,8 @@ func _on_release_pressed() -> void:
 
 	# Godot 在帧末才释放节点，此时引用仍然有效。
 	actor.queue_free()
-	$Rows/Result.text = str("调用后立即检查    ", is_instance_valid(actor))
+	$Rows/Result.text = str("已排队    ", actor.is_queued_for_deletion())
+	$Rows/Result.text += str("        当前有效    ", is_instance_valid(actor))
 
 	# 等半秒是为了让读者看清两次检查的结果。
 	await get_tree().create_timer(0.5).timeout

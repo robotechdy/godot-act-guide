@@ -1,65 +1,44 @@
-# 00.2　用四个小例子读懂 GDScript
+# GDScript 速查　怎样读节点路径
 
-每个例子都能单独读。短片段只写函数里面的几行，不用把它们拼起来。
-
-## 1. `var` 和 `=` 各做什么？
-
-假设你想记住一段文字，稍后再换掉它。
-
-```gdscript
-var message = "等待启动"
-message = "正在运行"
-```
-
-`var` 声明一个变量，`message` 是你给它起的名字。`=` 把右边的值存到左边。第二行沿用已有的变量，所以不用再写 `var`。
-
-**读完两行**，`message` 的值是 `"正在运行"`。这两行只改了变量，屏幕上还没有显示这段文字。
-
-## 2. `self` 指的是谁？
-
-假设下面的脚本挂在名叫 Result 的文字标签上。`extends Label` 表示脚本扩展了标签，Godot 在标签就绪时调用 `_ready()`。
-
-```gdscript
-extends Label
-
-func _ready():
-	self.text = "你好"
-```
-
-`self` 指当前这个标签，`text` 是它显示的文字。点号把两者连起来。这里的 `self.text = "你好"` 也可以简写成 `text = "你好"`。
-
-**换个挂点试想一下**，如果把这份脚本挂在 Title 标签上，`self` 就指 Title，显示「你好」的也会是 Title。
-
-## 3. `label.text` 改的是谁的文字？
-
-假设代码在 Result 标签就绪时执行。`self` 指 Result，`var label` 声明一个名叫 `label` 的变量。
-
-```gdscript
-var label = self
-label.text = "你好"
-```
-
-第一行把指向 Result 的引用存进变量。第二行通过这个引用改了 Result 的 `text` 属性。场景里始终只有这一个 Result。
+这三个例子都用同一棵场景树，片段可以独立阅读。假设节点已就绪。
 
 ```text
-self  ──┐
-        ├──→ Result 标签，显示「你好」
-label ──┘
+Chapter
+└── Rows
+	└── Result  (Label)
 ```
 
-**可以换名字吗？** 可以。把两行里的 `label` 都换成 `target`，显示结果一样。场景里的节点名仍然叫 Result。
+## 1. `$` 是哪次方法调用？
 
-## 4. `null` 清空了什么？
-
-假设有一个正在显示「你好」的标签。下面的代码在这个标签上执行，`self` 就是它自己。
+脚本挂在 Chapter 上。下面两行写法等价，都会取得 Result 节点。
 
 ```gdscript
-var label = self
-label = null
+var short_form = $Rows/Result
+var long_form = get_node("Rows/Result")
 ```
 
-第一行让变量 `label` 指向标签。第二行把 `null` 赋给变量，表示它现在没有指向任何对象。标签仍显示「你好」。
+`$` 后写的是固定的节点路径。要在运行时使用变量里的路径，就调用 `get_node(path)`。写成 `$path` 会查找名字恰好叫 path 的子节点。
 
-**还能用 `label.text` 吗？** 不能。此时 `label` 已经找不到标签了。脚本仍可以用 `self.text` 读到「你好」。
+## 2. 挪了脚本，为什么原来的查找会失败？
 
-[回到 00.2 实验，看看这几行怎样连起来](README.md)
+假设把脚本从 Chapter 移到 Rows，节点树保持不变。在 Rows 的 `_ready()` 里写下面这行。
+
+```gdscript
+$Result.text = "从 Rows 写入"
+```
+
+Result 是 Rows 的直接子节点。原来的 `$Rows/Result` 会先去找 Rows 下面另一个名叫 Rows 的节点。若从 Result 反向查父节点，`get_node("..")` 得到 Rows。
+
+## 3. 没找到节点时该用哪个方法？
+
+脚本在 Chapter 上，场景允许没有可选的 DebugLabel。
+
+```gdscript
+var debug_label = get_node_or_null("Rows/DebugLabel")
+if debug_label != null:
+	debug_label.text = "调试中"
+```
+
+这棵树中没有 DebugLabel，因此跳过更新。只关心是否存在时用 `has_node(...)`。需要取回可选节点时用 `get_node_or_null(...)`。对缺了就无法正常工作的必需节点，用 `$Rows/Result` 可以让路径错误直接暴露在调试器里。
+
+[返回 00.2](README.md) · [节点改名后，旧路径还能用吗？](../06_node_access/README.md)

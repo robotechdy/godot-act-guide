@@ -1,18 +1,25 @@
-# 00.9　调试：从断点追到调用者
+# 00.9　从接收信号的断点找到发送者
 
-## 目标
+Godot 的信号可以同步触发另一个脚本。假如你在界面刷新时暂停，调用栈里还能找到发信号的那一行吗？
 
-在界面更新前暂停程序，找出按钮一次加 3 分的代码。用调用栈、输出和运行节点交叉核对结果。
+本节有两条连接。按钮按下发出 `pressed`，Score 负责更新分数。Score 再用自己的 `changed_score` 信号把分数发给 Chapter。这里用默认的同步连接。
+
+```text
+Action.pressed → Score.add_points() → changed_score.emit(3)
+                                            ↓
+                                   Chapter._show_score(3)  ← 在这里暂停
+```
 
 ## 启动本节实验
 
-1. 用 Godot 4.8 stable 标准版打开 **Godot ACT Guide**。第一次使用时，在项目管理器点 **Import**，选择仓库根目录的 [project.godot](../../../project.godot)，导入并等文件扫描结束。
-2. 在左下角 **FileSystem** 双击 [chapter.tscn](chapter.tscn)，完整路径是 `res://game/foundations/09_debugging_basics/chapter.tscn`。
-3. 确认顶部选中了本节场景，点右上角 **Run Current Scene**（图中第 4 个按钮）。游戏起始分数为 0。先点一次 **加分**，看到 3 后点 **Stop**。
+工程还没打开时，在 Godot 4.8 项目管理器点 **Import**，选择 [project.godot](../../../project.godot) 并打开。
 
-![Godot 工具栏，第 1 个按钮运行项目，第 3 个停止，第 4 个运行当前场景](../../../docs/screenshots/run-toolbar.png)
+1. 在 **FileSystem** 双击 [chapter.tscn](chapter.tscn)，完整路径是 `res://game/foundations/09_debugging_basics/chapter.tscn`。
+2. 确认顶部选中了本节场景，点 **Run Current Scene**（下图第 4 个按钮）。先点一次 **加分**，看到 3 后点 **Stop**。
 
-**重新开始**　点 **Stop**，再点 **Run Current Scene**。也可以先停止，点 **Run Project → Part 0 · 基础知识 → 00.9 断点调试**，再用底部的 **重置本节** 或 **返回目录**。重置只重新创建场景，已保存的文件改动会保留。
+![从左数第 1 个按钮运行项目，第 3 个停止，第 4 个运行当前场景](../../../docs/screenshots/run-toolbar.png)
+
+点 **Stop** 再运行即可重试。也可以先停止，点 **Run Project → Part 0 · 基础知识 → 00.9 断点调试**，用底部的 **重置本节** 重来。
 
 ## 操作与预期现象
 
@@ -28,7 +35,7 @@
 
 ### 从接收者找到发送者
 
-打开底部 **Debugger → Stack Trace**。调用栈记录当前还没返回的函数。每一层称为一个栈帧。选中不同的帧，编辑器就会显示对应的代码和变量。
+打开底部 **Debugger → Stack Trace**。对照这两个 GDScript 栈帧，检查信号发出时传了什么值。
 
 ![第 0 帧的 Locals 里 points 是 3，下面还有第 1 帧](../../../docs/screenshots/foundations-stack.png)
 
@@ -37,14 +44,23 @@
 
 ## 关键代码
 
+[score.gd](score.gd) 挂在 Score 上。`signal` 声明带整数参数的自定义信号，`emit` 是实际发出它的调用。
+
 ```gdscript
+extends Node
+
+signal changed_score(points: int)
+
+var total := 0
+
+
 func add_points() -> void:
 	total += 3
 	print("Score 累加后：", total)
 	changed_score.emit(total)
 ```
 
-Score 节点保存 `total`，先加 3 并打印，再通过 `changed_score` 信号发出新值。为什么调试器会停在另一个脚本里？Chapter 在 `_ready()` 里建立了两条连接：
+Score 节点保存 `total`，先加 3 并打印，再通过 `changed_score` 信号发出新值。为什么调试器会停在另一个脚本里？挂在 Chapter 上的 [chapter.gd](chapter.gd) 在 `_ready()` 里建立两条连接。`$Rows/Action` 和 `$Score` 都从 Chapter 出发，分别找到按钮和计分节点。
 
 ```gdscript
 $Rows/Action.pressed.connect($Score.add_points)
@@ -65,8 +81,8 @@ func _show_score(points: int) -> void:
 
 再点一次加分，在 **Scene → Remote** 选中 `root → Chapter → Score`。从目录进入时，Chapter 在 `root → Main → Content` 下。在 **Inspector → Members → Total** 检查分数，应该和界面一样都是 6。
 
-想排查界面没更新的情况，可以停止运行，暂时用 `#` 注释掉 `changed_score.emit(total)`，保存并重开。点一次加分，第一条日志出现，第二条消失，界面仍为 0。恢复这一行并保存，确认断点已清除。
+点 **Stop**。在 `chapter.gd` 里把第二条连接改成 `$Score.changed_score.connect(_show_score, CONNECT_DEFERRED)`。重新设好同一断点，保存并重跑。点一次 **加分**，`points` 仍为 3，但 `add_points()` 已经返回，不会留在这次回调的调用栈里。`CONNECT_DEFERRED` 让 Godot 稍后处理回调。移除断点，点 **Continue**，停止后恢复默认连接并保存。
 
 延伸阅读：[Godot 调试器](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html)。
 
-[上一节 · 00.8 资源与路径](../08_resources_and_paths/README.md) · [课程目录](../../../index.md) · [开始 01 节点路径](../../tutorials/01_scene_tree/README.md)
+[上一节 · 00.8 资源与路径](../08_resources_and_paths/README.md) · [课程目录](../../../index.md) · [下一节 · 01 节点路径](../../tutorials/01_scene_tree/README.md)

@@ -1,22 +1,19 @@
-# 02 场景实例
+# 02　怎样确认拿到的是同一个实例？
 
-## 目标
+同一个 `actor.tscn` 可以生成多个运行对象。调试生成器或对象池时，资源路径相同、节点名字相似，都不足以确认你跟踪的是哪一个。
 
-用同一份场景创建两个节点，凭实例 ID 区分它们。
-
-**前置知识（按需查阅）**　[00.3 场景与节点](../../foundations/03_scene_and_node/README.md) · [00.8 资源与文件路径](../../foundations/08_resources_and_paths/README.md)
+**前置知识（按需查阅）**　[00.3 实例化与入树](../../foundations/03_scene_and_node/README.md)
 
 ## 启动本节实验
 
-1. 用 Godot 4.8 标准版打开 **Godot ACT Guide**。首次打开时，在项目管理器点 **Import**，选择仓库根目录的 [project.godot](../../../project.godot)，导入并打开。
-2. 在左下角 **FileSystem** 中双击本节的 [chapter.tscn](chapter.tscn)：`res://game/tutorials/02_instances/chapter.tscn`。
-3. 点右上角的 **Run Current Scene**（带播放三角的场记板，下图第 4 个按钮）。画面会列出 A 和 B 的实例 ID。
+工程还没打开时，在 Godot 4.8 项目管理器点 **Import**，选择 [project.godot](../../../project.godot) 并打开。
 
-![Godot 运行工具栏：从左数第 1 个运行项目，第 3 个停止，第 4 个运行当前场景](../../../docs/screenshots/run-toolbar.png)
+1. 在 **FileSystem** 双击 [chapter.tscn](chapter.tscn)，完整路径是 `res://game/tutorials/02_instances/chapter.tscn`。
+2. 确认顶部选中了本节场景，点 **Run Current Scene**（下图第 4 个按钮）。比较 A 和 B 旁边的实例 ID。
 
-**重新运行**：点 **Stop**（第 3 个按钮），再点 **Run Current Scene**。
+![从左数第 1 个按钮运行项目，第 3 个停止，第 4 个运行当前场景](../../../docs/screenshots/run-toolbar.png)
 
-**从目录进入**：停止运行后点 **Run Project**（第 1 个按钮），切到 **01–08 · 节点与脚本**，选 **02 场景实例**。此时可点底部的 **重置本节** 重新开始。
+点 **Stop** 再运行即可重试。也可以先停止，点 **Run Project → 01–08 · 节点与脚本 → 02 场景实例**，用底部的 **重置本节** 重来。
 
 ## 操作
 
@@ -28,7 +25,7 @@
 
 A 和 B 各有一个 Marker，两个实例的 ID 不同。每次运行时，具体数字可能变化。
 
-| Remote：展开 A 和 B | 游戏画面：比较两个 ID |
+| 在 Remote 展开 A 和 B | 在游戏里比较两个 ID |
 | --- | --- |
 | ![Chapter 下的 A 和 B 各自包含一个 Marker](../../../docs/screenshots/02-remote.png) | ![两个节点都来自 actor.tscn，显示的实例 ID 不同](../../../docs/screenshots/02-ids.png) |
 
@@ -36,17 +33,14 @@ A 和 B 各有一个 Marker，两个实例的 ID 不同。每次运行时，具�
 
 ## 关键代码
 
-[chapter.gd](chapter.gd) 挂在 Chapter 上。先看它从哪里拿到创建 A 和 B 的模板：
+[chapter.gd](chapter.gd) 挂在 Chapter 上。`preload` 读入一份 [actor.tscn](actor.tscn) 场景资源。Chapter 就绪时，Godot 调用 `_ready()`。
 
 ```gdscript
+extends PanelContainer
+
 const ACTOR_SCENE := preload("res://game/tutorials/02_instances/actor.tscn")
-```
 
-`preload()` 在加载脚本时读入 [actor.tscn](actor.tscn)。`ACTOR_SCENE` 保存的是一份场景资源（`PackedScene`）。此时还没有 A 和 B。
 
-Chapter 就绪时，Godot 调用 `_ready()`：
-
-```gdscript
 func _ready() -> void:
 	for actor_name in ["A", "B"]:
 		var actor := ACTOR_SCENE.instantiate()
@@ -56,22 +50,18 @@ func _ready() -> void:
 		$Rows/Result.text += str(actor.name, "     ID  ", actor.get_instance_id(), "\n")
 ```
 
-1. 循环先取名字 A，再取名字 B。每轮都调用一次 `instantiate()`，创建一棵新的子树，里面有 Actor 和它的子节点 Marker。
-2. `actor.name = actor_name` 给这棵子树的根节点改名。`add_child(actor)` 把它挂到 Chapter 下，这时才能在 Remote 里看到它。
-3. `actor.get_instance_id()` 读取本轮创建的节点的 ID。`+=` 把结果追加到标签末尾，`\n` 换行，所以 A 和 B 的数字能同时显示。
+- `instantiate()` 每次创建整棵子树。`add_child(actor)` 把本次的根节点挂到 Chapter 下。两次调用共享场景资源，节点各有自己的运行时身份。
+- `get_instance_id()` 标识当前进程里的活对象。对同一个活节点改名、挪位置，这个 ID 保持不变。不要拿它做存档键，也别和场景文件的 `uid://` 或节点的 `unique_id` 混用。
+- `$Rows/Result` 按相对路径找到显示结果的标签。数字只在本次运行中比较，不必和截图完全一致。
 
-**两个 ID 不同的原因是调用了两次 `instantiate()`。** 如果只给同一个节点改名，它的 ID 不会变。
-
-```mermaid
-flowchart TD
-	P["actor.tscn"] -->|instantiate| A["A"]
-	P -->|instantiate| B["B"]
-	A --> M1["Marker"]
-	B --> M2["Marker"]
+```text
+同一份 actor.tscn
+├── instantiate() → A（ID 甲）→ Marker
+└── instantiate() → B（ID 乙）→ Marker
 ```
 
-## 小练习
+## 小练习与自检
 
-点 **Stop**，在 [actor.tscn](actor.tscn) 的 Actor 下添加名为 Sensor 的 Node。保存后选回本节的 `chapter.tscn`，点 **Run Current Scene**。Remote 里 A 和 B 应各有一个 Sensor。
+点 **Stop**，在 `add_child(actor)` 后面加一行 `print(actor.get_node("Marker").get_instance_id())`，与上一行对齐。保存重跑。两个子节点都叫 Marker，**Output** 里仍会出现两个不同的 ID。停止后删除新增行并保存。
 
-[课程目录](../../../index.md) · [下一节 · 移出与放回](../03_detach/README.md)
+[上一节 · 01 节点路径](../01_scene_tree/README.md) · [课程目录](../../../index.md) · [下一节 · 03 移出与放回](../03_detach/README.md)

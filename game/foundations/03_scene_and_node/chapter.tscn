@@ -22,31 +22,24 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
-text = "00.3    /    场景与节点"
+text = "00.3    /    实例化与入树"
 horizontal_alignment = 1
 
 [node name="Question" type="Label" parent="Rows" unique_id=578866638]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "一份场景能创建几棵子树？"
+text = "Actor 什么时候进入运行树？"
 horizontal_alignment = 1
 
 [node name="Hint" type="Label" parent="Rows" unique_id=600600672]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
-text = "每点一次，Remote 里的 Actors 就会多一个带 Marker 的实例。"
+text = "用 is_inside_tree() 对比创建实例和挂到父节点之后的结果。"
 horizontal_alignment = 1
 
 [node name="Result" type="Label" parent="Rows" unique_id=1676660858]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 31
-text = "实例数    0"
 horizontal_alignment = 1
-
-[node name="Action" type="Button" parent="Rows" unique_id=1600680773]
-custom_minimum_size = Vector2(188, 52)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "创建一个实例"

@@ -10,6 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("theme")
+script = ExtResource("chapter")
 
 [node name="Rows" type="VBoxContainer" parent="." unique_id=1249320579]
 layout_mode = 2
@@ -19,26 +20,24 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
-text = "00.2    /    对象模型"
+text = "00.2    /    相对节点路径"
 horizontal_alignment = 1
 
 [node name="Question" type="Label" parent="Rows" unique_id=443426295]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "清空变量后，标签还在吗？"
+text = "从哪里出发，才能找到 Result？"
 horizontal_alignment = 1
 
 [node name="Result" type="Label" parent="Rows" unique_id=926729023]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
-theme_override_font_sizes/font_size = 42
-text = "等待启动"
+theme_override_font_sizes/font_size = 31
 horizontal_alignment = 1
-script = ExtResource("chapter")
 
 [node name="Hint" type="Label" parent="Rows" unique_id=380980368]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
-text = "在 Scene → Remote 里展开 Chapter → Rows，找到 Result。"
+text = "同一条路径「Result」，分别从 Chapter 和 Rows 查找。"
 horizontal_alignment = 1

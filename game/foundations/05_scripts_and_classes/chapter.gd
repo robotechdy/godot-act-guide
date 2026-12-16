@@ -1,7 +1,8 @@
 extends PanelContainer
 
-@onready var first: PracticeCounter = $Rows/Counters/A
 
-
-func _ready() -> void:
-	$Rows/Action.pressed.connect(first.reset_count)
+func _ready():
+	for button in [$Rows/Counters/A, $Rows/Counters/B]:
+		var native_type = button.get_class()
+		var matches = button is PracticeCounter
+		button.text = str(button.name, "    ", native_type, "\nis PracticeCounter    ", matches)

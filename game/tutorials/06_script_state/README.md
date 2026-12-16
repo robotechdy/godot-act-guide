@@ -1,67 +1,60 @@
-# 06 实例变量
+# 06　两个按钮连到同一个回调，怎样区分来源？
 
-## 目标
+Button 的 `pressed` 信号没有参数。若同一个函数要响应多个按钮，怎样让它知道被点击的是 A 还是 B？
 
-确认两个节点共用同一个脚本时，实例变量由谁保存。
-
-**前置知识（按需查阅）**　[00.4 GDScript 入门](../../foundations/04_gdscript_basics/README.md) · [00.5 脚本、类与实例](../../foundations/05_scripts_and_classes/README.md)
+**前置知识（按需查阅）**　[00.2 相对节点路径](../../foundations/02_object_model/README.md) · [00.6 查找节点](../../foundations/06_node_access/README.md)
 
 ## 启动本节实验
 
-1. 用 Godot 4.8 标准版打开 **Godot ACT Guide**。首次打开时，在项目管理器点 **Import**，选择仓库根目录的 [project.godot](../../../project.godot)，导入并打开。
-2. 在左下角 **FileSystem** 中双击本节的 [chapter.tscn](chapter.tscn)：`res://game/tutorials/06_script_state/chapter.tscn`。
-3. 点右上角的 **Run Current Scene**（带播放三角的场记板，下图第 4 个按钮）。确认 A 和 B 的初始计数都是 0。
+工程还没打开时，在 Godot 4.8 项目管理器点 **Import**，选择 [project.godot](../../../project.godot) 并打开。
 
-![Godot 运行工具栏：从左数第 1 个运行项目，第 3 个停止，第 4 个运行当前场景](../../../docs/screenshots/run-toolbar.png)
+1. 在 **FileSystem** 双击 [chapter.tscn](chapter.tscn)，完整路径是 `res://game/tutorials/06_script_state/chapter.tscn`。
+2. 确认顶部选中了本节场景，点 **Run Current Scene**（下图第 4 个按钮）。先看两个按钮上方的提示。
 
-**重新运行**：点 **Stop**（第 3 个按钮），再点 **Run Current Scene**。
+![从左数第 1 个按钮运行项目，第 3 个停止，第 4 个运行当前场景](../../../docs/screenshots/run-toolbar.png)
 
-**从目录进入**：停止运行后点 **Run Project**（第 1 个按钮），切到 **01–08 · 节点与脚本**，选 **06 实例变量**。此时可点底部的 **重置本节** 重新开始。在 Remote 中，先展开 `root → Main → Content` 才能看到 `Chapter`。
+点 **Stop** 再运行即可重试。也可以先停止，点 **Run Project → 01–08 · 节点与脚本 → 06 绑定回调参数**，用底部的 **重置本节** 重来。
 
-## 操作
+依次点 **A** 和 **B**，看回调拿到的节点名。两个按钮都没有单独的脚本，连接统一写在 Chapter 上。
 
-1. 点两次 **A**，对照两个按钮的数字。再点一次 **B**，看看 A 的数字有没有变化。
-2. 保持游戏运行，在编辑器左侧点 **Scene → Remote**，展开 `Chapter → Rows → Counters`。分别选中 A 和 B，在右侧 **Inspector → Members → Value** 查看各自的计数。
-
-## 预期现象
-
-点 A 后，A 显示 2，B 仍是 0。点 B 后，A 保持 2，B 变成 1。
-
-| Remote：两个 Button 节点 | 游戏画面：各自的计数 |
+| 点 A | 点 B |
 | --- | --- |
-| ![Counters 下的 A 和 B 是两个独立的按钮节点](../../../docs/screenshots/06-remote.png) | ![点击后 A 显示 2，B 显示 1](../../../docs/screenshots/06-buttons.png) |
+| ![回调收到按钮 A](../../../docs/screenshots/06-A.png) | ![回调收到按钮 B](../../../docs/screenshots/06-B.png) |
 
 ## 关键代码
 
-A 和 B 都挂了 [counter.gd](counter.gd)。先看每个按钮就绪时做了什么：
+[chapter.gd](chapter.gd) 在 Chapter 就绪时沿 `Rows/Counters` 找到两个 Button。`_select` 是一个 Callable，可以交给信号，在信号发出时调用。
 
 ```gdscript
-extends Button
+extends PanelContainer
 
-var value := 0
 
-func _ready() -> void:
-	pressed.connect(_on_pressed)
-	_show_count()
+func _ready():
+	var a = $Rows/Counters/A
+	var b = $Rows/Counters/B
+	a.pressed.connect(_select.bind(a))
+	b.pressed.connect(_select.bind(b))
+
+
+func _select(source: Button) -> void:
+	$Rows/Hint.text = str("回调收到的按钮    ", source.name)
 ```
 
-`extends Button` 表示这个脚本定义了一种按钮。`value` 是实例变量，A 和 B 各有一份，初始值都是 0。两个按钮分别执行自己的 `_ready()`，把自己的 `pressed` 信号连到自己的 `_on_pressed()`，再调用 `_show_count()` 显示初始值。
+1. `_select.bind(a)` 生成一个绑定了 A 的新 Callable。此时回调还没有执行。
+2. `connect(...)` 把这个 Callable 连到 A 的 `pressed` 信号。B 也连接到同一个函数，绑定的参数改为 B。
+3. 按下 A 时，信号本身没有传参。绑定的 Callable 把 A 传给 `source`，函数从 `source.name` 读回节点名，更新 Hint 标签。
 
-以点击 A 为例，接下来执行的是 **A 上的这两个函数**：
-
-```gdscript
-func _on_pressed() -> void:
-	value += 1
-	_show_count()
-
-func _show_count() -> void:
-	text = str(name, "    ·    ", value)
+```text
+A.pressed ── 绑定 A ──→ _select(A) ──→ Hint 显示 A
+B.pressed ── 绑定 B ──→ _select(B) ──→ Hint 显示 B
 ```
 
-`value += 1` 只改 A 的计数。`name` 和 `text` 也属于当前按钮：前者是节点名，后者是按钮显示的文字。点第二次 A 时，`_show_count()` 把 A 的文字写成「A · 2」。B 没有收到点击，仍显示「B · 0」。
+和 Python 的 `functools.partial` 相比，注意参数顺序。Godot 的 `bind` 把绑定参数放在信号本身传入的参数**后面**。这里信号恰好没有参数。
 
-## 小练习
+## 小练习与自检
 
-点 **Stop**，在本节的 `counter.gd` 中把 `var value := 0` 改成 `var value := 5`。保存后重新运行，只点一次 B。A 应显示 5，B 应显示 6。
+点 **Stop**，只把第一条连接改成 `a.pressed.connect(_select.bind(b))`。保存重跑，点 A。如果参数来自信号自动提供的发送者，就应看到 A。实际显示 B，说明参数由连接时的 `bind` 决定。停止后恢复 `bind(a)` 并保存。
 
-[课程目录](../../../index.md) · [下一节 · 子节点分工](../07_composition/README.md)
+[Godot 的 Callable.bind() 说明](https://docs.godotengine.org/en/stable/classes/class_callable.html#class-callable-method-bind)
+
+[上一节 · 05 释放节点](../05_queue_free/README.md) · [课程目录](../../../index.md) · [下一节 · 07 子节点分工](../07_composition/README.md)

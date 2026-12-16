@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ck240p55ca75i"]
 
 [ext_resource type="Script" uid="uid://b82vmp5gjdlx1" path="res://game/foundations/04_gdscript_basics/chapter.gd" id="chapter"]
+[ext_resource type="Script" uid="uid://bfejwbh1pgn2y" path="res://game/foundations/04_gdscript_basics/result.gd" id="result"]
 [ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
 [node name="Chapter" type="PanelContainer" unique_id=465599898]
@@ -20,30 +21,26 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
-text = "00.4    /    GDScript 入门"
+text = "00.4    /    就绪顺序"
 horizontal_alignment = 1
 
 [node name="Question" type="Label" parent="Rows" unique_id=615885636]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "哪些分数会计入总分？"
+text = "父节点何时能读到子节点写入的值？"
 horizontal_alignment = 1
 
 [node name="Hint" type="Label" parent="Rows" unique_id=728546438]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
-text = "只累加达到门槛的分数。先算一遍，再切换门槛。"
+text = "等待父节点读取"
 horizontal_alignment = 1
 
 [node name="Result" type="Label" parent="Rows" unique_id=1613712925]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 31
+text = "场景初值"
 horizontal_alignment = 1
-
-[node name="Action" type="Button" parent="Rows" unique_id=329909786]
-custom_minimum_size = Vector2(188, 52)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "切换门槛"
+script = ExtResource("result")

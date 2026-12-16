@@ -1,42 +1,25 @@
-# 选读　清空变量后，资源还在吗？
+# 选读　节点和资源由谁释放？
 
-`Label` 是节点。清空一个指向它的变量，节点仍能留在场景里。`Resource` 是用来存数据的对象，例如一份文字样式。它的寿命取决于还有多少个**强引用**指向它。
+从 [00.8 的标签样式](../08_resources_and_paths/README.md) 出发。Label 是节点，LabelSettings 是它引用的资源。替换样式会改变资源的引用关系，Label 仍然在原来的节点树位置。
 
-## 哪一次赋值会让资源被释放？
+## Node 和 Resource 的寿命
 
-`Resource.new()` 创建一份新资源。下面的 `first` 和 `second` 都是变量，各自保存了对同一份资源的引用。这样的引用会让资源继续存在，叫强引用。两个例子都只写出函数里面的代码，可以直接按顺序读。
+- **Node** 由代码或父节点的销毁流程释放。`remove_child()` 只解除父子关系。若节点已脱离父节点，需要自己决定重新挂载还是释放。
+- **Resource** 继承自 RefCounted。最后一个强引用消失时，它会被自动释放。脚本常量、其他节点的属性也可能持有引用。因此替换一个 Label 的样式，不能证明旧样式已释放。
 
-```gdscript
-var first = Resource.new()
-var second = first
-first = null
-second = null
-```
+## 怎样检查释放时机？
 
-| 执行完哪一行 | 还有谁指向这份资源 | 资源还在吗？ |
-| --- | --- | --- |
-| `var first = Resource.new()` | first | 在 |
-| `var second = first` | first、second | 在，两个变量共用一份 |
-| `first = null` | second | 在 |
-| `second = null` | 没有了 | 自动释放 |
-
-**关键是最后一个强引用。** 本例中的资源没有交给其他对象保存，所以清空 `second` 时强引用数正好降到零。
-
-## 怎样观察，又不让资源多活一会儿？
-
-下面是独立的例子。`weakref(...)` 创建一个弱引用。它可以观察目标，同时不会增加目标的强引用数。
+在任意节点的 `_ready()` 里读下面这个独立例子。用新建的资源排除其他使用者。`weakref` 返回的观察对象不会延长目标寿命。
 
 ```gdscript
-var item = Resource.new()
-var observer = weakref(item)
+var style = LabelSettings.new()
+var observer = weakref(style)
 print(observer.get_ref() != null)
-item = null
+style = null
 print(observer.get_ref() != null)
 ```
 
-`get_ref()` 尝试取回对象。对象已经释放时，它会返回 `null`。`!=` 表示「不等于」，所以 `!= null` 在这里检查能否取回对象。
-
-`print(...)` 把结果写到 Godot 的 **Output** 面板。第一次输出 `true`，说明对象还在。第二次输出 `false`，说明对象已经释放。`observer` 还在，但它不会留住资源。
+Output 依次显示 `true`、`false`。`get_ref()` 在目标被释放后返回 `null`。如果在清空变量之前把样式赋给场景里的 Label，那个属性也会持有强引用，第二次检查就仍为 `true`。
 
 ## 为什么节点和资源的行为不同？
 
@@ -56,4 +39,4 @@ Object                    有对象 ID、属性、方法和信号
 
 参考 Godot 文档中的 [Node](https://docs.godotengine.org/en/stable/classes/class_node.html) 和 [RefCounted](https://docs.godotengine.org/en/stable/classes/class_refcounted.html)。
 
-[回到 00.2 对象模型](README.md)
+[返回 00.8 资源与路径](../08_resources_and_paths/README.md) · [实验 05 释放节点](../../tutorials/05_queue_free/README.md)

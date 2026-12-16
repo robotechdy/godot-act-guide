@@ -21,20 +21,20 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
-text = "00.5    /    脚本与实例"
+text = "00.5    /    脚本类型"
 horizontal_alignment = 1
 
 [node name="Question" type="Label" parent="Rows" unique_id=974453070]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "同一个类，谁的计数变了？"
+text = "挂上脚本后，get_class() 会变吗？"
 horizontal_alignment = 1
 
 [node name="Hint" type="Label" parent="Rows" unique_id=1353809346]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
-text = "点两次 A，一次 B，再单独清零 A。"
+text = "A 挂了 PracticeCounter，B 保留原生 Button。"
 horizontal_alignment = 1
 
 [node name="Counters" type="HBoxContainer" parent="Rows" unique_id=1194200553]
@@ -43,19 +43,14 @@ theme_override_constants/separation = 24
 alignment = 1
 
 [node name="A" type="Button" parent="Rows/Counters" unique_id=1581794606]
-custom_minimum_size = Vector2(180, 54)
+custom_minimum_size = Vector2(300, 90)
 layout_mode = 2
+mouse_filter = 2
 text = "A"
 script = ExtResource("counter")
 
 [node name="B" type="Button" parent="Rows/Counters" unique_id=1562141168]
-custom_minimum_size = Vector2(180, 54)
+custom_minimum_size = Vector2(300, 90)
 layout_mode = 2
+mouse_filter = 2
 text = "B"
-script = ExtResource("counter")
-
-[node name="Action" type="Button" parent="Rows" unique_id=1640156378]
-custom_minimum_size = Vector2(188, 52)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "只清零 A"

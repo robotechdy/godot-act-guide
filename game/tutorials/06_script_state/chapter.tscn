@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2s8brrciws2r"]
 
-[ext_resource type="Script" uid="uid://doehii0bd4mmv" path="res://game/tutorials/06_script_state/counter.gd" id="counter"]
+[ext_resource type="Script" uid="uid://doehii0bd4mmv" path="res://game/tutorials/06_script_state/chapter.gd" id="counter"]
 [ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
 [node name="Chapter" type="PanelContainer" unique_id=1887996218]
@@ -10,6 +10,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("theme")
+script = ExtResource("counter")
 
 [node name="Rows" type="VBoxContainer" parent="." unique_id=1485294688]
 layout_mode = 2
@@ -19,20 +20,20 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
-text = "06    /    实例变量"
+text = "06    /    绑定回调参数"
 horizontal_alignment = 1
 
 [node name="Question" type="Label" parent="Rows" unique_id=1012514037]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
-text = "两个按钮共用一个计数吗？"
+text = "同一个回调怎样区分两个按钮？"
 horizontal_alignment = 1
 
 [node name="Hint" type="Label" parent="Rows" unique_id=86909514]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
-text = "A 和 B 挂着同一个脚本。先点两次 A，再点一次 B。"
+text = "点 A 或 B，检查回调收到的按钮。"
 horizontal_alignment = 1
 
 [node name="Counters" type="HBoxContainer" parent="Rows" unique_id=1806349538]
@@ -44,10 +45,8 @@ alignment = 1
 custom_minimum_size = Vector2(160, 64)
 layout_mode = 2
 text = "A"
-script = ExtResource("counter")
 
 [node name="B" type="Button" parent="Rows/Counters" unique_id=206928857]
 custom_minimum_size = Vector2(160, 64)
 layout_mode = 2
 text = "B"
-script = ExtResource("counter")
