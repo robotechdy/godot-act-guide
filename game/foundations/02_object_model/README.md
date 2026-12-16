@@ -33,9 +33,9 @@ Object                    有对象 ID、属性、方法和信号
 │   └── CanvasItem
 │       └── Control       用于界面
 └── RefCounted            用强引用计数管理寿命
-    └── Resource          可保存、加载和共享的数据
-        ├── PackedScene   场景资源
-        └── Theme         界面主题
+	└── Resource          可保存、加载和共享的数据
+		├── PackedScene   场景资源
+		└── Theme         界面主题
 ```
 
 Unity 的 GameObject 总有 Transform。这里的 Actor 用普通 `Node` 就够了，因为实验只关心它是否还活着。`token` 是脚本新建的一份资源，只有数据，不占节点树的位置。
