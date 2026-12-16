@@ -64,10 +64,10 @@ func _ready() -> void:
 
 ```mermaid
 flowchart TD
-    P["actor.tscn"] -->|instantiate| A["A"]
-    P -->|instantiate| B["B"]
-    A --> M1["Marker"]
-    B --> M2["Marker"]
+	P["actor.tscn"] -->|instantiate| A["A"]
+	P -->|instantiate| B["B"]
+	A --> M1["Marker"]
+	B --> M2["Marker"]
 ```
 
 ## 小练习
