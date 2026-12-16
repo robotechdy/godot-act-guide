@@ -1,0 +1,1 @@
+../../agent-modules/godot/rules/godot-serialization.md
