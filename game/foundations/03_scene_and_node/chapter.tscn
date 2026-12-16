@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://b3sfdqquqt0gi"]
 
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="Script" path="res://game/foundations/03_scene_and_node/chapter.gd" id="chapter"]
+[ext_resource type="Script" uid="uid://nqj7e4u8uo51" path="res://game/foundations/03_scene_and_node/chapter.gd" id="chapter"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
-[node name="Chapter" type="PanelContainer"]
+[node name="Chapter" type="PanelContainer" unique_id=399265326]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -12,40 +12,40 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("chapter")
 
-[node name="Actors" type="Node" parent="."]
+[node name="Actors" type="Node" parent="." unique_id=1110176233]
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=402440622]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Rows"]
+[node name="Title" type="Label" parent="Rows" unique_id=1970880569]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
 text = "00.3    /    场景与节点"
 horizontal_alignment = 1
 
-[node name="Question" type="Label" parent="Rows"]
+[node name="Question" type="Label" parent="Rows" unique_id=578866638]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "一份场景能创建几棵子树？"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Rows"]
+[node name="Hint" type="Label" parent="Rows" unique_id=600600672]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
 text = "每点一次，Remote 里的 Actors 就会多一个带 Marker 的实例。"
 horizontal_alignment = 1
 
-[node name="Result" type="Label" parent="Rows"]
+[node name="Result" type="Label" parent="Rows" unique_id=1676660858]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 31
 text = "实例数    0"
 horizontal_alignment = 1
 
-[node name="Action" type="Button" parent="Rows"]
+[node name="Action" type="Button" parent="Rows" unique_id=1600680773]
 custom_minimum_size = Vector2(188, 52)
 layout_mode = 2
 size_flags_horizontal = 4

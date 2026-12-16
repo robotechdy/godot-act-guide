@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://i3h7oknkbypv"]
 
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="Script" path="res://game/tutorials/02_instances/chapter.gd" id="chapter"]
+[ext_resource type="Script" uid="uid://cybswrsitkrcm" path="res://game/tutorials/02_instances/chapter.gd" id="chapter"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
-[node name="Chapter" type="PanelContainer"]
+[node name="Chapter" type="PanelContainer" unique_id=1596279849]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -12,31 +12,31 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("chapter")
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=745239994]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Rows"]
+[node name="Title" type="Label" parent="Rows" unique_id=137633542]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
 text = "02    /    场景实例"
 horizontal_alignment = 1
 
-[node name="Question" type="Label" parent="Rows"]
+[node name="Question" type="Label" parent="Rows" unique_id=212050317]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "A 和 B 是同一个节点吗？"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Rows"]
+[node name="Hint" type="Label" parent="Rows" unique_id=1122127028]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
 text = "两个节点都来自 actor.tscn。比较它们的实例 ID。"
 horizontal_alignment = 1
 
-[node name="Result" type="Label" parent="Rows"]
+[node name="Result" type="Label" parent="Rows" unique_id=563266214]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 28

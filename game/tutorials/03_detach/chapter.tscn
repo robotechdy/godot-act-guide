@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://b82581hv52n6n"]
 
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="Script" path="res://game/tutorials/03_detach/chapter.gd" id="chapter"]
+[ext_resource type="Script" uid="uid://bhy8dkygh7hws" path="res://game/tutorials/03_detach/chapter.gd" id="chapter"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
-[node name="Chapter" type="PanelContainer"]
+[node name="Chapter" type="PanelContainer" unique_id=668395872]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -12,39 +12,39 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("chapter")
 
-[node name="Actor" type="Node3D" parent="."]
+[node name="Actor" type="Node3D" parent="." unique_id=79522253]
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=764248532]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Rows"]
+[node name="Title" type="Label" parent="Rows" unique_id=138712944]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
 text = "03    /    移出与放回"
 horizontal_alignment = 1
 
-[node name="Question" type="Label" parent="Rows"]
+[node name="Question" type="Label" parent="Rows" unique_id=1443702861]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "移出后，Actor 还在吗？"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Rows"]
+[node name="Hint" type="Label" parent="Rows" unique_id=1159514407]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
 text = "记住 ID，点一次移出，再点一次放回。"
 horizontal_alignment = 1
 
-[node name="Result" type="Label" parent="Rows"]
+[node name="Result" type="Label" parent="Rows" unique_id=1833396952]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
-[node name="Toggle" type="Button" parent="Rows"]
+[node name="Toggle" type="Button" parent="Rows" unique_id=1683980760]
 custom_minimum_size = Vector2(160, 52)
 layout_mode = 2
 size_flags_horizontal = 4

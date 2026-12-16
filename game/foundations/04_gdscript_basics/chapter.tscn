@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://ck240p55ca75i"]
 
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="Script" path="res://game/foundations/04_gdscript_basics/chapter.gd" id="chapter"]
+[ext_resource type="Script" uid="uid://b82vmp5gjdlx1" path="res://game/foundations/04_gdscript_basics/chapter.gd" id="chapter"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
-[node name="Chapter" type="PanelContainer"]
+[node name="Chapter" type="PanelContainer" unique_id=465599898]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -12,37 +12,37 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("chapter")
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=1636835166]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Rows"]
+[node name="Title" type="Label" parent="Rows" unique_id=1185932224]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
 text = "00.4    /    GDScript 入门"
 horizontal_alignment = 1
 
-[node name="Question" type="Label" parent="Rows"]
+[node name="Question" type="Label" parent="Rows" unique_id=615885636]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "哪些分数会计入总分？"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Rows"]
+[node name="Hint" type="Label" parent="Rows" unique_id=728546438]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
 text = "只累加达到门槛的分数。先算一遍，再切换门槛。"
 horizontal_alignment = 1
 
-[node name="Result" type="Label" parent="Rows"]
+[node name="Result" type="Label" parent="Rows" unique_id=1613712925]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 31
 horizontal_alignment = 1
 
-[node name="Action" type="Button" parent="Rows"]
+[node name="Action" type="Button" parent="Rows" unique_id=329909786]
 custom_minimum_size = Vector2(188, 52)
 layout_mode = 2
 size_flags_horizontal = 4

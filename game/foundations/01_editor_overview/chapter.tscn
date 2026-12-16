@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://tjvb7vepld1n"]
 
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="Script" path="res://game/foundations/01_editor_overview/chapter.gd" id="chapter"]
+[ext_resource type="Script" uid="uid://badvkkq4fubrw" path="res://game/foundations/01_editor_overview/chapter.gd" id="chapter"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
-[node name="Chapter" type="PanelContainer"]
+[node name="Chapter" type="PanelContainer" unique_id=2052921031]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,18 +11,18 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("theme")
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=1291183522]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Rows"]
+[node name="Title" type="Label" parent="Rows" unique_id=484395131]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
 text = "00.1    /    认识编辑器"
 horizontal_alignment = 1
 
-[node name="Message" type="Label" parent="Rows"]
+[node name="Message" type="Label" parent="Rows" unique_id=523892953]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 42
@@ -30,7 +30,7 @@ text = "等待启动"
 horizontal_alignment = 1
 script = ExtResource("chapter")
 
-[node name="Hint" type="Label" parent="Rows"]
+[node name="Hint" type="Label" parent="Rows" unique_id=1110956006]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20

@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://c2s8brrciws2r"]
 
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="Script" path="res://game/tutorials/06_script_state/counter.gd" id="counter"]
+[ext_resource type="Script" uid="uid://doehii0bd4mmv" path="res://game/tutorials/06_script_state/counter.gd" id="counter"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
-[node name="Chapter" type="PanelContainer"]
+[node name="Chapter" type="PanelContainer" unique_id=1887996218]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,42 +11,42 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("theme")
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=1485294688]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Rows"]
+[node name="Title" type="Label" parent="Rows" unique_id=1582637947]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
 text = "06    /    实例变量"
 horizontal_alignment = 1
 
-[node name="Question" type="Label" parent="Rows"]
+[node name="Question" type="Label" parent="Rows" unique_id=1012514037]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "两个按钮共用一个计数吗？"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Rows"]
+[node name="Hint" type="Label" parent="Rows" unique_id=86909514]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
 text = "A 和 B 挂着同一个脚本。先点两次 A，再点一次 B。"
 horizontal_alignment = 1
 
-[node name="Counters" type="HBoxContainer" parent="Rows"]
+[node name="Counters" type="HBoxContainer" parent="Rows" unique_id=1806349538]
 layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="A" type="Button" parent="Rows/Counters"]
+[node name="A" type="Button" parent="Rows/Counters" unique_id=626832054]
 custom_minimum_size = Vector2(160, 64)
 layout_mode = 2
 text = "A"
 script = ExtResource("counter")
 
-[node name="B" type="Button" parent="Rows/Counters"]
+[node name="B" type="Button" parent="Rows/Counters" unique_id=206928857]
 custom_minimum_size = Vector2(160, 64)
 layout_mode = 2
 text = "B"

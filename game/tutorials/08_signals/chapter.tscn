@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://b3edcnjruho2p"]
 
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="Script" path="res://game/tutorials/08_signals/chapter.gd" id="chapter"]
-[ext_resource type="Script" path="res://game/tutorials/08_signals/counter_state.gd" id="counter_state"]
+[ext_resource type="Script" uid="uid://cb3jv72h18kn4" path="res://game/tutorials/08_signals/chapter.gd" id="chapter"]
+[ext_resource type="Script" uid="uid://b0lmo32ligp7a" path="res://game/tutorials/08_signals/counter_state.gd" id="counter_state"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
-[node name="Chapter" type="PanelContainer"]
+[node name="Chapter" type="PanelContainer" unique_id=534715409]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,41 +13,41 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("chapter")
 
-[node name="State" type="Node" parent="."]
+[node name="State" type="Node" parent="." unique_id=776873565]
 script = ExtResource("counter_state")
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=1198697112]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Rows"]
+[node name="Title" type="Label" parent="Rows" unique_id=302997996]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
 text = "08    /    信号通知"
 horizontal_alignment = 1
 
-[node name="Question" type="Label" parent="Rows"]
+[node name="Question" type="Label" parent="Rows" unique_id=181320506]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "界面怎么知道数字变了？"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Rows"]
+[node name="Hint" type="Label" parent="Rows" unique_id=1090802650]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
 text = "点一次「加一」，看看 State 怎样把新值传给界面。"
 horizontal_alignment = 1
 
-[node name="Result" type="Label" parent="Rows"]
+[node name="Result" type="Label" parent="Rows" unique_id=1672384070]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 52
 text = "0"
 horizontal_alignment = 1
 
-[node name="Add" type="Button" parent="Rows"]
+[node name="Add" type="Button" parent="Rows" unique_id=1927970508]
 custom_minimum_size = Vector2(160, 52)
 layout_mode = 2
 size_flags_horizontal = 4

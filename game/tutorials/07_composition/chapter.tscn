@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://dkj2gdw8b2r00"]
 
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="Script" path="res://game/tutorials/07_composition/chapter.gd" id="chapter"]
-[ext_resource type="Script" path="res://game/tutorials/07_composition/counter_state.gd" id="counter_state"]
+[ext_resource type="Script" uid="uid://cne4tfh616j76" path="res://game/tutorials/07_composition/chapter.gd" id="chapter"]
+[ext_resource type="Script" uid="uid://vne2gemjaxar" path="res://game/tutorials/07_composition/counter_state.gd" id="counter_state"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
-[node name="Chapter" type="PanelContainer"]
+[node name="Chapter" type="PanelContainer" unique_id=874153629]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,41 +13,41 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("chapter")
 
-[node name="State" type="Node" parent="."]
+[node name="State" type="Node" parent="." unique_id=1754908808]
 script = ExtResource("counter_state")
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=2090303398]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Rows"]
+[node name="Title" type="Label" parent="Rows" unique_id=770965376]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
 text = "07    /    子节点分工"
 horizontal_alignment = 1
 
-[node name="Question" type="Label" parent="Rows"]
+[node name="Question" type="Label" parent="Rows" unique_id=2054844423]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "谁保存了这个数字？"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Rows"]
+[node name="Hint" type="Label" parent="Rows" unique_id=1846049481]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
 text = "点两次加一，在 Remote 里查看 State 的 value。"
 horizontal_alignment = 1
 
-[node name="Result" type="Label" parent="Rows"]
+[node name="Result" type="Label" parent="Rows" unique_id=1254017238]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 52
 text = "0"
 horizontal_alignment = 1
 
-[node name="Add" type="Button" parent="Rows"]
+[node name="Add" type="Button" parent="Rows" unique_id=2136678244]
 custom_minimum_size = Vector2(160, 52)
 layout_mode = 2
 size_flags_horizontal = 4

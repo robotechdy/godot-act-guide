@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://bht1tasovt0u"]
 
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="Script" path="res://game/foundations/06_node_access/chapter.gd" id="chapter"]
+[ext_resource type="Script" uid="uid://5ebc1w7ke62c" path="res://game/foundations/06_node_access/chapter.gd" id="chapter"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
-[node name="Chapter" type="PanelContainer"]
+[node name="Chapter" type="PanelContainer" unique_id=1834709290]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -12,41 +12,41 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("chapter")
 
-[node name="Actor" type="Node" parent="."]
+[node name="Actor" type="Node" parent="." unique_id=114763017]
 
-[node name="Marker" type="Marker3D" parent="Actor"]
+[node name="Marker" type="Marker3D" parent="Actor" unique_id=785083725]
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=268708887]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Rows"]
+[node name="Title" type="Label" parent="Rows" unique_id=1293950052]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
 text = "00.6    /    查找节点"
 horizontal_alignment = 1
 
-[node name="Question" type="Label" parent="Rows"]
+[node name="Question" type="Label" parent="Rows" unique_id=1687175894]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "改名后还能找到 Actor 吗？"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Rows"]
+[node name="Hint" type="Label" parent="Rows" unique_id=105232154]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
 text = "比较每次按路径查找的结果和第一次保存的引用。"
 horizontal_alignment = 1
 
-[node name="Result" type="Label" parent="Rows"]
+[node name="Result" type="Label" parent="Rows" unique_id=2106251394]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 
-[node name="Action" type="Button" parent="Rows"]
+[node name="Action" type="Button" parent="Rows" unique_id=916931702]
 custom_minimum_size = Vector2(188, 52)
 layout_mode = 2
 size_flags_horizontal = 4

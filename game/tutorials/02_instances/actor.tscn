@@ -1,5 +1,5 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bc8w5mpkllh5q"]
 
-[node name="Actor" type="Node3D"]
+[node name="Actor" type="Node3D" unique_id=1864312186]
 
-[node name="Marker" type="Node3D" parent="."]
+[node name="Marker" type="Node3D" parent="." unique_id=1762897075]

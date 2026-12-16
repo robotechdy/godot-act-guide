@@ -1,26 +1,25 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene format=3 uid="uid://ska18r2iudq3"]
 
-[ext_resource type="Script" path="res://game/main/main.gd" id="1_main"]
-[ext_resource type="Script" path="res://game/main/project_entry.gd" id="2_entry"]
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="PackedScene" path="res://game/tutorials/01_scene_tree/chapter.tscn" id="chapter_01"]
-[ext_resource type="PackedScene" path="res://game/tutorials/02_instances/chapter.tscn" id="chapter_02"]
-[ext_resource type="PackedScene" path="res://game/tutorials/03_detach/chapter.tscn" id="chapter_03"]
-[ext_resource type="PackedScene" path="res://game/tutorials/04_callbacks/chapter.tscn" id="chapter_04"]
-[ext_resource type="PackedScene" path="res://game/tutorials/05_queue_free/chapter.tscn" id="chapter_05"]
-[ext_resource type="PackedScene" path="res://game/tutorials/06_script_state/chapter.tscn" id="chapter_06"]
-[ext_resource type="PackedScene" path="res://game/tutorials/07_composition/chapter.tscn" id="chapter_07"]
-[ext_resource type="PackedScene" path="res://game/tutorials/08_signals/chapter.tscn" id="chapter_08"]
-
-[ext_resource type="PackedScene" path="res://game/foundations/01_editor_overview/chapter.tscn" id="foundation_1"]
-[ext_resource type="PackedScene" path="res://game/foundations/02_object_model/chapter.tscn" id="foundation_2"]
-[ext_resource type="PackedScene" path="res://game/foundations/03_scene_and_node/chapter.tscn" id="foundation_3"]
-[ext_resource type="PackedScene" path="res://game/foundations/04_gdscript_basics/chapter.tscn" id="foundation_4"]
-[ext_resource type="PackedScene" path="res://game/foundations/05_scripts_and_classes/chapter.tscn" id="foundation_5"]
-[ext_resource type="PackedScene" path="res://game/foundations/06_node_access/chapter.tscn" id="foundation_6"]
-[ext_resource type="PackedScene" path="res://game/foundations/07_editor_integration/chapter.tscn" id="foundation_7"]
-[ext_resource type="PackedScene" path="res://game/foundations/08_resources_and_paths/chapter.tscn" id="foundation_8"]
-[ext_resource type="PackedScene" path="res://game/foundations/09_debugging_basics/chapter.tscn" id="foundation_9"]
+[ext_resource type="Script" uid="uid://depxwyfkm0dve" path="res://game/main/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://dvis7gxob7kjp" path="res://game/main/project_entry.gd" id="2_entry"]
+[ext_resource type="PackedScene" uid="uid://c7bcwbcp8hafk" path="res://game/tutorials/01_scene_tree/chapter.tscn" id="chapter_01"]
+[ext_resource type="PackedScene" uid="uid://i3h7oknkbypv" path="res://game/tutorials/02_instances/chapter.tscn" id="chapter_02"]
+[ext_resource type="PackedScene" uid="uid://b82581hv52n6n" path="res://game/tutorials/03_detach/chapter.tscn" id="chapter_03"]
+[ext_resource type="PackedScene" uid="uid://dk3l4smup3ham" path="res://game/tutorials/04_callbacks/chapter.tscn" id="chapter_04"]
+[ext_resource type="PackedScene" uid="uid://d03ydjppsg8od" path="res://game/tutorials/05_queue_free/chapter.tscn" id="chapter_05"]
+[ext_resource type="PackedScene" uid="uid://c2s8brrciws2r" path="res://game/tutorials/06_script_state/chapter.tscn" id="chapter_06"]
+[ext_resource type="PackedScene" uid="uid://dkj2gdw8b2r00" path="res://game/tutorials/07_composition/chapter.tscn" id="chapter_07"]
+[ext_resource type="PackedScene" uid="uid://b3edcnjruho2p" path="res://game/tutorials/08_signals/chapter.tscn" id="chapter_08"]
+[ext_resource type="PackedScene" uid="uid://tjvb7vepld1n" path="res://game/foundations/01_editor_overview/chapter.tscn" id="foundation_1"]
+[ext_resource type="PackedScene" uid="uid://5v5sjvqnojt0" path="res://game/foundations/02_object_model/chapter.tscn" id="foundation_2"]
+[ext_resource type="PackedScene" uid="uid://b3sfdqquqt0gi" path="res://game/foundations/03_scene_and_node/chapter.tscn" id="foundation_3"]
+[ext_resource type="PackedScene" uid="uid://ck240p55ca75i" path="res://game/foundations/04_gdscript_basics/chapter.tscn" id="foundation_4"]
+[ext_resource type="PackedScene" uid="uid://c0yeu0h2oo5c6" path="res://game/foundations/05_scripts_and_classes/chapter.tscn" id="foundation_5"]
+[ext_resource type="PackedScene" uid="uid://bht1tasovt0u" path="res://game/foundations/06_node_access/chapter.tscn" id="foundation_6"]
+[ext_resource type="PackedScene" uid="uid://c0av38xvq88ie" path="res://game/foundations/07_editor_integration/chapter.tscn" id="foundation_7"]
+[ext_resource type="PackedScene" uid="uid://bsh72br1wa5d3" path="res://game/foundations/08_resources_and_paths/chapter.tscn" id="foundation_8"]
+[ext_resource type="PackedScene" uid="uid://dxf4us33xtvml" path="res://game/foundations/09_debugging_basics/chapter.tscn" id="foundation_9"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
 [sub_resource type="Resource" id="Base_1"]
 script = ExtResource("2_entry")
@@ -138,17 +137,17 @@ content_margin_right = 24.0
 content_margin_bottom = 6.0
 bg_color = Color(0.09, 0.16, 0.23, 1)
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=646874734]
 script = ExtResource("1_main")
 foundations = Array[ExtResource("2_entry")]([SubResource("Base_1"), SubResource("Base_2"), SubResource("Base_3"), SubResource("Base_4"), SubResource("Base_5"), SubResource("Base_6"), SubResource("Base_7"), SubResource("Base_8"), SubResource("Base_9")])
 entries = Array[ExtResource("2_entry")]([SubResource("Entry_01"), SubResource("Entry_02"), SubResource("Entry_03"), SubResource("Entry_04"), SubResource("Entry_05"), SubResource("Entry_06"), SubResource("Entry_07"), SubResource("Entry_08")])
 
-[node name="Content" type="Node" parent="."]
+[node name="Content" type="Node" parent="." unique_id=116281200]
 
-[node name="Navigation" type="CanvasLayer" parent="."]
+[node name="Navigation" type="CanvasLayer" parent="." unique_id=925159255]
 layer = 100
 
-[node name="Menu" type="PanelContainer" parent="Navigation"]
+[node name="Menu" type="PanelContainer" parent="Navigation" unique_id=1901791751]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -157,37 +156,37 @@ grow_vertical = 2
 theme = ExtResource("theme")
 theme_override_styles/panel = SubResource("MenuPanel")
 
-[node name="Scroll" type="ScrollContainer" parent="Navigation/Menu"]
+[node name="Scroll" type="ScrollContainer" parent="Navigation/Menu" unique_id=1965040937]
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="Items" type="VBoxContainer" parent="Navigation/Menu/Scroll"]
+[node name="Items" type="VBoxContainer" parent="Navigation/Menu/Scroll" unique_id=1929186410]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Navigation/Menu/Scroll/Items"]
+[node name="Title" type="Label" parent="Navigation/Menu/Scroll/Items" unique_id=1752419694]
 layout_mode = 2
 theme_override_font_sizes/font_size = 34
 text = "Godot ACT Guide    /    从 Unity 到 Godot"
 
-[node name="CoursePlan" type="Label" parent="Navigation/Menu/Scroll/Items"]
+[node name="CoursePlan" type="Label" parent="Navigation/Menu/Scroll/Items" unique_id=895977003]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 text = "选择一节实验开始。返回目录后可以切换分组，每节也能在编辑器里单独运行。"
 autowrap_mode = 3
 
-[node name="Sections" type="TabBar" parent="Navigation/Menu/Scroll/Items"]
+[node name="Sections" type="TabBar" parent="Navigation/Menu/Scroll/Items" unique_id=482885657]
 layout_mode = 2
 theme_override_colors/font_selected_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_colors/font_unselected_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 22
 
-[node name="Lessons" type="VBoxContainer" parent="Navigation/Menu/Scroll/Items"]
+[node name="Lessons" type="VBoxContainer" parent="Navigation/Menu/Scroll/Items" unique_id=1430866941]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Toolbar" type="PanelContainer" parent="Navigation"]
+[node name="Toolbar" type="PanelContainer" parent="Navigation" unique_id=1457763555]
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -198,19 +197,18 @@ grow_vertical = 0
 theme = ExtResource("theme")
 theme_override_styles/panel = SubResource("ToolbarPanel")
 
-[node name="Buttons" type="HBoxContainer" parent="Navigation/Toolbar"]
+[node name="Buttons" type="HBoxContainer" parent="Navigation/Toolbar" unique_id=1840019231]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Home" type="Button" parent="Navigation/Toolbar/Buttons"]
+[node name="Home" type="Button" parent="Navigation/Toolbar/Buttons" unique_id=191625985]
 layout_mode = 2
 text = "返回目录"
 
-[node name="Reset" type="Button" parent="Navigation/Toolbar/Buttons"]
+[node name="Reset" type="Button" parent="Navigation/Toolbar/Buttons" unique_id=1194247845]
 layout_mode = 2
 text = "重置本节"
 
-[node name="Heading" type="Label" parent="Navigation/Toolbar/Buttons"]
+[node name="Heading" type="Label" parent="Navigation/Toolbar/Buttons" unique_id=1626072655]
 layout_mode = 2
 size_flags_horizontal = 3
-text = ""

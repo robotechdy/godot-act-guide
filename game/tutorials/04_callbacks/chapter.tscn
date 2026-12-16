@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://dk3l4smup3ham"]
 
-[ext_resource type="Theme" path="res://game/shared/guide.tres" id="theme"]
-[ext_resource type="Script" path="res://game/tutorials/04_callbacks/chapter.gd" id="chapter"]
-[ext_resource type="Script" path="res://game/tutorials/04_callbacks/actor.gd" id="actor"]
+[ext_resource type="Script" uid="uid://di4b7bpsrt7xg" path="res://game/tutorials/04_callbacks/actor.gd" id="actor"]
+[ext_resource type="Script" uid="uid://dp4h4qvq4cbff" path="res://game/tutorials/04_callbacks/chapter.gd" id="chapter"]
+[ext_resource type="Theme" uid="uid://c2klqc5m0nyn7" path="res://game/shared/guide.tres" id="theme"]
 
-[node name="Chapter" type="PanelContainer"]
+[node name="Chapter" type="PanelContainer" unique_id=1672785464]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,40 +13,40 @@ grow_vertical = 2
 theme = ExtResource("theme")
 script = ExtResource("chapter")
 
-[node name="Actor" type="Node3D" parent="."]
+[node name="Actor" type="Node3D" parent="." unique_id=990708601]
 script = ExtResource("actor")
 
-[node name="Rows" type="VBoxContainer" parent="."]
+[node name="Rows" type="VBoxContainer" parent="." unique_id=1101050558]
 layout_mode = 2
 alignment = 1
 
-[node name="Title" type="Label" parent="Rows"]
+[node name="Title" type="Label" parent="Rows" unique_id=2034959802]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.31, 0.86, 0.78, 1)
 theme_override_font_sizes/font_size = 19
 text = "04    /    入树回调"
 horizontal_alignment = 1
 
-[node name="Question" type="Label" parent="Rows"]
+[node name="Question" type="Label" parent="Rows" unique_id=300081429]
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "再次入树会调用哪些函数？"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Rows"]
+[node name="Hint" type="Label" parent="Rows" unique_id=1660581035]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
 text = "每点一次，Actor 就离开场景树，再回到原位。"
 horizontal_alignment = 1
 
-[node name="Result" type="Label" parent="Rows"]
+[node name="Result" type="Label" parent="Rows" unique_id=877244179]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 
-[node name="Again" type="Button" parent="Rows"]
+[node name="Again" type="Button" parent="Rows" unique_id=563356471]
 custom_minimum_size = Vector2(160, 52)
 layout_mode = 2
 size_flags_horizontal = 4

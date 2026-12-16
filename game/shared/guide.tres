@@ -1,18 +1,11 @@
-[gd_resource type="Theme" load_steps=6 format=3]
+[gd_resource type="Theme" format=3 uid="uid://c2klqc5m0nyn7"]
 
-[sub_resource type="StyleBoxFlat" id="Background"]
-content_margin_left = 32.0
-content_margin_top = 0.0
-content_margin_right = 32.0
-content_margin_bottom = 64.0
-bg_color = Color(0.048, 0.091, 0.15, 1)
-
-[sub_resource type="StyleBoxFlat" id="Button"]
+[sub_resource type="StyleBoxFlat" id="Disabled"]
 content_margin_left = 28.0
 content_margin_top = 10.0
 content_margin_right = 28.0
 content_margin_bottom = 10.0
-bg_color = Color(0.20, 0.81, 0.72, 1)
+bg_color = Color(0.15, 0.24, 0.32, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -29,6 +22,17 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
+[sub_resource type="StyleBoxFlat" id="Button"]
+content_margin_left = 28.0
+content_margin_top = 10.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+bg_color = Color(0.2, 0.81, 0.72, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="Pressed"]
 content_margin_left = 28.0
 content_margin_top = 10.0
@@ -40,16 +44,12 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="Disabled"]
-content_margin_left = 28.0
-content_margin_top = 10.0
-content_margin_right = 28.0
-content_margin_bottom = 10.0
-bg_color = Color(0.15, 0.24, 0.32, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="StyleBoxFlat" id="Background"]
+content_margin_left = 32.0
+content_margin_top = 0.0
+content_margin_right = 32.0
+content_margin_bottom = 64.0
+bg_color = Color(0.048, 0.091, 0.15, 1)
 
 [resource]
 default_font_size = 20
