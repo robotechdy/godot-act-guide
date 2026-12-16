@@ -11,7 +11,7 @@
 | 章节 | 解决什么问题 |
 | --- | --- |
 | [00.1 认识编辑器](game/foundations/01_editor_overview/README.md) | 同一个标签，为什么 Local 显示「等待启动」，Remote 显示「正在运行」？ |
-| [00.2 Godot 的对象模型](game/foundations/02_object_model/README.md) | Node、RefCounted 和 Resource 分别由谁管理寿命？ |
+| [00.2 Godot 的对象模型](game/foundations/02_object_model/README.md) | 把变量设成 `null`，它指向的标签还在吗？ |
 | [00.3 场景与节点](game/foundations/03_scene_and_node/README.md) | 场景和 Unity Prefab 有什么联系？什么时候才会创建节点？ |
 | [00.4 给 C# 开发者的 GDScript 入门](game/foundations/04_gdscript_basics/README.md) | 怎么读 `:=`、`->`、缩进、条件和循环？ |
 | [00.5 脚本、类与实例](game/foundations/05_scripts_and_classes/README.md) | 两个按钮挂同一个脚本，为什么计数能各自保存？ |

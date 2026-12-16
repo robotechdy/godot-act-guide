@@ -30,7 +30,7 @@ scene = ExtResource("foundation_1")
 [sub_resource type="Resource" id="Base_2"]
 script = ExtResource("2_entry")
 title = "00.2    对象模型"
-summary = "放开资源引用，看节点和资源谁还在。"
+summary = "把变量设为 null，看看它指向的标签还在不在。"
 scene = ExtResource("foundation_2")
 
 [sub_resource type="Resource" id="Base_3"]

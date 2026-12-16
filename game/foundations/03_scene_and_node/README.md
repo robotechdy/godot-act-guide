@@ -36,13 +36,32 @@ actor.tscn                 运行时的 Chapter
 
 ## 关键代码
 
-选回本节 [chapter.tscn](chapter.tscn)，点 Chapter 旁的脚本图标。看 [chapter.gd](chapter.gd) 的这两处。
+选回本节 [chapter.tscn](chapter.tscn)，点 Chapter 旁的脚本图标，打开 [chapter.gd](chapter.gd)。
+
+### 点击按钮时，谁来创建实例？
+
+脚本挂在 Chapter 上。Godot 在 Chapter 就绪时调用 `_ready()`。`-> void` 表示这个函数不返回值。
+
+```gdscript
+func _ready() -> void:
+	$Rows/Action.pressed.connect(_spawn)
+```
+
+把 `_ready()` 里的这行代码分成三段读。
+
+1. **找到按钮**　`$Rows` 是 `get_node("Rows")` 的简写，从 Chapter 找到子节点 Rows。`$Rows/Action` 再往下一层，找到名叫 Action 的「创建一个实例」按钮。
+2. **看何时触发**　按钮每次被按下，都会发出 `pressed` 信号。
+3. **指定要做的事**　`connect(_spawn)` 登记了收到信号后要调用的函数。这里写 `_spawn`，等点击时才执行。如果在 `_ready()` 里直接写一行 `_spawn()`，就会立刻创建实例。
+
+### 每次点击，复制的是什么？
 
 ```gdscript
 const ACTOR_SCENE := preload("res://game/foundations/03_scene_and_node/actor.tscn")
 ```
 
-脚本加载时，`preload` 准备一份 `PackedScene` 资源。此时还没有 Actor 实例。`_ready()` 把按钮的按下信号连到 `_spawn`，每次点击都会执行：
+脚本加载时，`preload` 读入 `actor.tscn`，得到一份场景资源（`PackedScene`）。`const` 给它取了一个固定的名字 `ACTOR_SCENE`。此时还没有 Actor 实例。
+
+每次点击，`_spawn()` 都会执行下面三行。`var actor` 声明变量，`:=` 让 GDScript 根据右边的结果推断类型。
 
 ```gdscript
 var actor := ACTOR_SCENE.instantiate()
@@ -51,7 +70,7 @@ $Actors.add_child(actor)
 ```
 
 1. `instantiate()` 创建整棵子树。此时 Marker 已有父节点 Actor，但这棵子树还没加入游戏。
-2. `$Actors` 从 Chapter 找到用来存放实例的节点。第一次它有 0 个子节点，所以新名字是 Actor1。
+2. `$Actors` 找到存放实例的节点。`get_child_count()` 数它的直接子节点。第一次有 0 个，加 1 得到 1，`str` 把数字转成文字，拼出名字 Actor1。
 3. `add_child` 把新实例挂到已入树的 Actors。此时才会在 Remote 中看到它和 Marker。界面再用 `get_child_count()` 显示数量。
 
 `SceneTree` 管理运行中的树，`/root` 是根窗口。每份场景实例也有自己的根节点，例如 Actor1。`parent` 表示当前挂在哪里，`owner` 参与决定打包场景时保存哪些节点。这里的运行时操作不会写回文件。
