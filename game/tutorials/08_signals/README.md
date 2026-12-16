@@ -4,6 +4,8 @@
 
 让 State 用信号把新值传给界面。
 
+**前置知识（按需查阅）**　[00.5 脚本、类与实例](../../foundations/05_scripts_and_classes/README.md) · [00.9 断点与调用栈](../../foundations/09_debugging_basics/README.md)
+
 ## 启动本节实验
 
 1. 用 Godot 4.8 标准版打开 **Godot ACT Guide**。首次打开时，在项目管理器点 **Import**，选择仓库根目录的 [project.godot](../../../project.godot)，导入并打开。
@@ -14,7 +16,7 @@
 
 **重新运行**：点 **Stop**（第 3 个按钮），再点 **Run Current Scene**。
 
-**从目录进入**：停止运行后点 **Run Project**（第 1 个按钮），选 **08 信号通知**。此时可点底部的 **重置本节** 重新开始。在 Remote 中，先展开 `root → Main → Content` 才能看到 `Chapter`。
+**从目录进入**：停止运行后点 **Run Project**（第 1 个按钮），切到 **01–08 · 节点与脚本**，选 **08 信号通知**。此时可点底部的 **重置本节** 重新开始。在 Remote 中，先展开 `root → Main → Content` 才能看到 `Chapter`。
 
 ## 操作
 

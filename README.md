@@ -2,9 +2,11 @@
 
 给有 Unity 经验、准备学习 Godot 3D 动作游戏开发的人。会读变量和函数就能开始。
 
-先从 [01 节点路径](game/tutorials/01_scene_tree/README.md) 学到 [05 释放节点](game/tutorials/05_queue_free/README.md)，看一个节点从创建到释放会经历什么。再从 [06 实例变量](game/tutorials/06_script_state/README.md) 学到 [08 信号通知](game/tutorials/08_signals/README.md)，用计数器练习拆分脚本职责。
+第一次用 Godot，可以先做 [00.1 认识编辑器](game/foundations/01_editor_overview/README.md) 和 [00.4 给 C# 开发者的 GDScript 入门](game/foundations/04_gdscript_basics/README.md)。[Part 0 的 9 节基础实验](index.md)都有独立的场景、脚本和图文说明，按需选学。
 
-[8 节课程目录](index.md) · [编辑器操作](docs/editor.md) · [Unity 概念对照](docs/unity.md) · [后续计划](docs/roadmap.md)
+熟悉编辑器后，从 [01 节点路径](game/tutorials/01_scene_tree/README.md) 学到 [05 释放节点](game/tutorials/05_queue_free/README.md)，看一个节点从创建到释放会经历什么。再从 [06 实例变量](game/tutorials/06_script_state/README.md) 学到 [08 信号通知](game/tutorials/08_signals/README.md)，用计数器练习拆分脚本职责。
+
+[课程目录 · 9 节基础实验和 8 节节点与脚本实验](index.md) · [编辑器操作](docs/editor.md) · [Unity 概念对照](docs/unity.md) · [后续计划](docs/roadmap.md)
 
 ## 打开工程
 
@@ -17,17 +19,27 @@ just editor
 
 `just check` 核对[引擎版本](.godot-version) `4.8.stable.official.6b1d9928d`。可以用 `GODOT_BIN="/path/to/Godot" just editor` 指定程序。没有 just 时，直接用 Godot 打开 [project.godot](project.godot)。
 
-## 运行第一节
+## 在目录选课
+
+点 **Run Project** 打开课程目录，默认选中 **Part 0 · 基础知识**。点 **00.1 认识编辑器**，再点 **创建 Probe**。在编辑器的 **Scene → Remote** 展开 `root → Main → Content → Chapter`，就能找到刚才创建的 Probe。点 **返回目录** 可以切换分组。
+
+![课程目录的两个分组与 9 节基础实验](docs/screenshots/lab-menu.png)
+
+## 单独运行和从目录运行有何区别？
+
+先点 **Stop**。下面用节点与脚本组的 **01 节点路径** 做对比。
 
 在 Godot 编辑器右上角的工具栏中，把鼠标停在按钮上就能看到命令名。
 
 1. 在 FileSystem 中双击 [01 的 chapter.tscn](game/tutorials/01_scene_tree/chapter.tscn)，点 **Run Current Scene**（运行当前场景），记下画面里的路径。
-2. 点 **Stop**（停止），再点 **Run Project**（运行项目）打开课程目录。点 **01 节点路径**，看看路径多了哪两层。
-3. 对照[第一节说明](game/tutorials/01_scene_tree/README.md)读代码，做一次小改动，再运行验证。
+2. 点 **Stop**（停止），再点 **Run Project**（运行项目）打开课程目录。切到 **01–08 · 节点与脚本**，点 **01 节点路径**，看看路径多了哪两层。
+3. 对照[节点路径说明](game/tutorials/01_scene_tree/README.md)读代码，做一次小改动，再运行验证。
 
 从目录进入时，**重置本节** 会重新创建当前场景，**返回目录** 可以换课。独立运行本节时，停止再运行就能重置。两种方式都会保留已保存的文件修改。
 
-首次打开工程时，等编辑器完成导入，Godot 才能识别课程目录使用的 `ProjectEntry` 类型。之后只想浏览课程时，可以在项目根目录运行 `just run`。要在 **Scene → Remote** 中看运行节点，请从编辑器启动。
+首次打开工程时，等编辑器完成导入，Godot 才能识别课程目录使用的 `ProjectEntry` 类型。想知道目录里的标题和场景在哪里配置，见 [00.7 导出属性与 Inspector](game/foundations/07_editor_integration/README.md)。
+
+之后只想浏览课程时，可以在项目根目录运行 `just run`。要在 **Scene → Remote** 中看运行节点，请从编辑器启动。
 
 ## 怎样读关键代码
 

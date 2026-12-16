@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://game/main/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://game/main/project_entry.gd" id="2_entry"]
@@ -11,6 +11,70 @@
 [ext_resource type="PackedScene" path="res://game/tutorials/06_script_state/chapter.tscn" id="chapter_06"]
 [ext_resource type="PackedScene" path="res://game/tutorials/07_composition/chapter.tscn" id="chapter_07"]
 [ext_resource type="PackedScene" path="res://game/tutorials/08_signals/chapter.tscn" id="chapter_08"]
+
+[ext_resource type="PackedScene" path="res://game/foundations/01_editor_overview/chapter.tscn" id="foundation_1"]
+[ext_resource type="PackedScene" path="res://game/foundations/02_object_model/chapter.tscn" id="foundation_2"]
+[ext_resource type="PackedScene" path="res://game/foundations/03_scene_and_node/chapter.tscn" id="foundation_3"]
+[ext_resource type="PackedScene" path="res://game/foundations/04_gdscript_basics/chapter.tscn" id="foundation_4"]
+[ext_resource type="PackedScene" path="res://game/foundations/05_scripts_and_classes/chapter.tscn" id="foundation_5"]
+[ext_resource type="PackedScene" path="res://game/foundations/06_node_access/chapter.tscn" id="foundation_6"]
+[ext_resource type="PackedScene" path="res://game/foundations/07_editor_integration/chapter.tscn" id="foundation_7"]
+[ext_resource type="PackedScene" path="res://game/foundations/08_resources_and_paths/chapter.tscn" id="foundation_8"]
+[ext_resource type="PackedScene" path="res://game/foundations/09_debugging_basics/chapter.tscn" id="foundation_9"]
+
+[sub_resource type="Resource" id="Base_1"]
+script = ExtResource("2_entry")
+title = "00.1    认识编辑器"
+summary = "创建一个节点，在 Local 和 Remote 中找它。"
+scene = ExtResource("foundation_1")
+
+[sub_resource type="Resource" id="Base_2"]
+script = ExtResource("2_entry")
+title = "00.2    对象模型"
+summary = "放开资源引用，看节点和资源谁还在。"
+scene = ExtResource("foundation_2")
+
+[sub_resource type="Resource" id="Base_3"]
+script = ExtResource("2_entry")
+title = "00.3    场景与节点"
+summary = "从一份场景创建两棵子树，数一数 Marker。"
+scene = ExtResource("foundation_3")
+
+[sub_resource type="Resource" id="Base_4"]
+script = ExtResource("2_entry")
+title = "00.4    GDScript 入门"
+summary = "改变筛选条件，算出哪些分数会被加进总分。"
+scene = ExtResource("foundation_4")
+
+[sub_resource type="Resource" id="Base_5"]
+script = ExtResource("2_entry")
+title = "00.5    脚本与实例"
+summary = "两个按钮用同一个类，试着只清零其中一个。"
+scene = ExtResource("foundation_5")
+
+[sub_resource type="Resource" id="Base_6"]
+script = ExtResource("2_entry")
+title = "00.6    查找节点"
+summary = "给 Actor 改名，比较旧路径和已保存的引用。"
+scene = ExtResource("foundation_6")
+
+[sub_resource type="Resource" id="Base_7"]
+script = ExtResource("2_entry")
+title = "00.7    导出属性"
+summary = "在 Inspector 里改初始值，区分配置和运行状态。"
+scene = ExtResource("foundation_7")
+
+[sub_resource type="Resource" id="Base_8"]
+script = ExtResource("2_entry")
+title = "00.8    资源与路径"
+summary = "切换两份文字样式，查看资源路径和用户目录。"
+scene = ExtResource("foundation_8")
+
+[sub_resource type="Resource" id="Base_9"]
+script = ExtResource("2_entry")
+title = "00.9    断点调试"
+summary = "暂停一次加分操作，沿调用栈找到分数的来源。"
+scene = ExtResource("foundation_9")
 
 [sub_resource type="Resource" id="Entry_01"]
 script = ExtResource("2_entry")
@@ -62,7 +126,7 @@ scene = ExtResource("chapter_08")
 
 [sub_resource type="StyleBoxFlat" id="MenuPanel"]
 content_margin_left = 140.0
-content_margin_top = 64.0
+content_margin_top = 32.0
 content_margin_right = 140.0
 content_margin_bottom = 32.0
 bg_color = Color(0.048, 0.091, 0.15, 1)
@@ -76,6 +140,7 @@ bg_color = Color(0.09, 0.16, 0.23, 1)
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
+foundations = Array[ExtResource("2_entry")]([SubResource("Base_1"), SubResource("Base_2"), SubResource("Base_3"), SubResource("Base_4"), SubResource("Base_5"), SubResource("Base_6"), SubResource("Base_7"), SubResource("Base_8"), SubResource("Base_9")])
 entries = Array[ExtResource("2_entry")]([SubResource("Entry_01"), SubResource("Entry_02"), SubResource("Entry_03"), SubResource("Entry_04"), SubResource("Entry_05"), SubResource("Entry_06"), SubResource("Entry_07"), SubResource("Entry_08")])
 
 [node name="Content" type="Node" parent="."]
@@ -99,7 +164,7 @@ horizontal_scroll_mode = 0
 [node name="Items" type="VBoxContainer" parent="Navigation/Menu/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 13
+theme_override_constants/separation = 10
 
 [node name="Title" type="Label" parent="Navigation/Menu/Scroll/Items"]
 layout_mode = 2
@@ -109,8 +174,18 @@ text = "Godot ACT Guide    /    从 Unity 到 Godot"
 [node name="CoursePlan" type="Label" parent="Navigation/Menu/Scroll/Items"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
-text = "先看节点在场景树里的变化，再用计数器练习脚本协作。每节都可以单独运行。"
+text = "选择一节实验开始。返回目录后可以切换分组，每节也能在编辑器里单独运行。"
 autowrap_mode = 3
+
+[node name="Sections" type="TabBar" parent="Navigation/Menu/Scroll/Items"]
+layout_mode = 2
+theme_override_colors/font_selected_color = Color(0.31, 0.86, 0.78, 1)
+theme_override_colors/font_unselected_color = Color(0.69, 0.77, 0.86, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Lessons" type="VBoxContainer" parent="Navigation/Menu/Scroll/Items"]
+layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="Toolbar" type="PanelContainer" parent="Navigation"]
 anchors_preset = 12

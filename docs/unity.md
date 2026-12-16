@@ -1,6 +1,6 @@
 # 从 Unity 理解 Godot
 
-遇到熟悉的概念时，可以用这张表核对自己的理解。
+遇到熟悉的概念时，可以用这张表核对自己的理解。想从 C# 转到 GDScript，先看[变量和函数怎么写](../game/foundations/04_gdscript_basics/README.md)，再看[脚本怎样挂到节点上](../game/foundations/05_scripts_and_classes/README.md)。
 
 | Unity 经验 | 在 Godot 里观察什么 |
 | --- | --- |
@@ -10,6 +10,7 @@
 | MonoBehaviour | 一个节点同一时间最多挂一个脚本。[第 6 节](../game/tutorials/06_script_state/README.md)中，两个节点可以复用同一份脚本，各自保存计数。 |
 | 组件协作 | [第 7 节](../game/tutorials/07_composition/README.md)让 State 子节点管理数据。[第 8 节](../game/tutorials/08_signals/README.md)让它发信号通知界面。 |
 | ScriptableObject | 可编辑、可保存的配置常用 `Resource`。多个节点引用同一份资源时，修改可能彼此可见。 |
+| 序列化字段 | 用 `@export` 在 Inspector 里编辑属性。[00.7](../game/foundations/07_editor_integration/README.md) 从课程目录追到场景文件里的配置。 |
 
 ## 读懂类名
 

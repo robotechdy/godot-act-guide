@@ -1,5 +1,7 @@
 # 用编辑器观察节点
 
+第一次打开工程可跟着 [00.1 认识编辑器](../game/foundations/01_editor_overview/README.md) 对照截图操作。要暂停程序检查变量，见 [00.9 断点与调用栈](../game/foundations/09_debugging_basics/README.md)。
+
 ## 选对运行方式
 
 在编辑器右上角的工具栏中，把鼠标停在按钮上就能看到命令名。要换一种启动方式，先点 **Stop** 停止运行。
@@ -7,7 +9,7 @@
 | 想做什么 | 点哪个按钮 | 结果 |
 | --- | --- | --- |
 | 直接运行本节 | **Run Current Scene**（运行当前场景） | 启动顶部选中的场景，学习时选本节的 `chapter.tscn` |
-| 从目录选课 | **Run Project**（运行项目） | 打开[课程目录](../game/main/main.tscn) |
+| 从目录选课 | **Run Project**（运行项目） | 打开[课程目录](../game/main/main.tscn)，在「Part 0 · 基础知识」与「01–08 · 节点与脚本」之间切换 |
 | 停止运行 | **Stop**（停止） | 结束当前运行 |
 
 ## 在哪儿看运行结果

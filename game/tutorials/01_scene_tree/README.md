@@ -4,6 +4,8 @@
 
 沿着节点路径，找出 Actor 在运行中的位置。
 
+**前置知识（按需查阅）**　[00.1 认识编辑器](../../foundations/01_editor_overview/README.md) · [00.6 查找节点与保存引用](../../foundations/06_node_access/README.md)
+
 ## 启动本节实验
 
 1. 用 Godot 4.8 标准版打开 **Godot ACT Guide**。首次打开时，在项目管理器点 **Import**，选择仓库根目录的 [project.godot](../../../project.godot)，导入并打开。
@@ -17,7 +19,7 @@
 ## 对比两种启动方式
 
 1. 保持本节运行，在编辑器左侧的 **Scene** 面板点 **Remote**，查看正在运行的节点树。展开 `root → Chapter`，找到 Actor。
-2. 点 **Stop**，再点 **Run Project**（第 1 个按钮）。从课程目录进入 **01 节点路径**，再读一次画面上的路径。
+2. 点 **Stop**，再点 **Run Project**（第 1 个按钮）。在目录切到 **01–08 · 节点与脚本**，选 **01 节点路径**，再读一次画面上的路径。
 3. 回到 **Scene → Remote**，从 `root` 开始逐层展开到 Actor。看看这次要多经过哪两个节点。
 
 ## 预期现象
