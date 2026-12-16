@@ -10,7 +10,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("theme")
-script = ExtResource("chapter")
 
 [node name="Rows" type="VBoxContainer" parent="."]
 layout_mode = 2
@@ -23,28 +22,17 @@ theme_override_font_sizes/font_size = 19
 text = "00.1    /    认识编辑器"
 horizontal_alignment = 1
 
-[node name="Question" type="Label" parent="Rows"]
+[node name="Message" type="Label" parent="Rows"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "为什么 Local 里找不到 Probe？"
+theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
+theme_override_font_sizes/font_size = 42
+text = "等待启动"
 horizontal_alignment = 1
+script = ExtResource("chapter")
 
 [node name="Hint" type="Label" parent="Rows"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.69, 0.77, 0.86, 1)
 theme_override_font_sizes/font_size = 20
-text = "点一下按钮，再到 Scene 面板切换 Local 和 Remote。"
+text = "在 Scene 里切换 Local 和 Remote，分别查看 Message 的 Text。"
 horizontal_alignment = 1
-
-[node name="Result" type="Label" parent="Rows"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.98, 0.8, 0.41, 1)
-theme_override_font_sizes/font_size = 31
-text = "等待创建节点"
-horizontal_alignment = 1
-
-[node name="Action" type="Button" parent="Rows"]
-custom_minimum_size = Vector2(188, 52)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "创建 Probe"

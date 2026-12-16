@@ -21,7 +21,7 @@ just editor
 
 ## 在目录选课
 
-点 **Run Project** 打开课程目录，默认选中 **Part 0 · 基础知识**。点 **00.1 认识编辑器**，再点 **创建 Probe**。在编辑器的 **Scene → Remote** 展开 `root → Main → Content → Chapter`，就能找到刚才创建的 Probe。点 **返回目录** 可以切换分组。
+点 **Run Project** 打开课程目录，默认选中 **Part 0 · 基础知识**。点 **00.1 认识编辑器**，画面会显示「正在运行」。在编辑器的 **Scene → Remote** 展开 `root → Main → Content → Chapter → Rows`，选中 Message，在 **Inspector** 里查看 **Text**。点 **返回目录** 可以切换分组。
 
 ![课程目录的两个分组与 9 节基础实验](docs/screenshots/lab-menu.png)
 

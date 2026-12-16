@@ -20,6 +20,8 @@
 
 ## 场景标签和脚本文档
 
+![上排选中 09_debugging_basics 的场景，下排选中 Script 视图](screenshots/foundations-tabs.png)
+
 顶部标签选择场景。2D 和 3D 编辑当前场景，Script 的文档列表跨场景共享，Game 显示运行画面，Asset Store 打开资源商店。点 **Run Current Scene** 前请核对顶部场景名，即使 Script 里已经打开了正确的脚本。
 
 工程启用了 [Scene Layout](../addons/scene_layout/plugin.cfg)。它把 Godot 4.8 的视图标签放在场景标签下方，并在本次会话中记住各场景选过的视图。可以在 **Project → Project Settings → Plugins** 中停用，课程仍能运行。

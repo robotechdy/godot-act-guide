@@ -25,7 +25,7 @@
 [sub_resource type="Resource" id="Base_1"]
 script = ExtResource("2_entry")
 title = "00.1    认识编辑器"
-summary = "创建一个节点，在 Local 和 Remote 中找它。"
+summary = "对比 Local 和 Remote 里同一个标签的文字。"
 scene = ExtResource("foundation_1")
 
 [sub_resource type="Resource" id="Base_2"]
